@@ -1065,7 +1065,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.25.1';
+const VERSION='v4.25.2';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1079,6 +1079,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.25.2',date:'2026-12-11',notes:'✦ 修正：資產快照與行動紀錄的日期改用本機（台灣）日期，早上 8 點前不再記成前一天<br>✦ 資產快照改用 append 寫入，第 1 列為標題列（日期／持股市值(萬)／USD損益／TWD損益／VIX），不再從第 1 列開始覆寫'},
   {v:'4.25.1',date:'2026-11-26',notes:'✦ 修正：找 DCF 分頁時，完全同名找不到才做部分比對，且排除「_舊／副本／備份／快照」分頁，避免 NVDA 誤抓 NVDA_舊<br>✦ 預測分頁重建工具：「重建指定代號」可輸入任意代號（逗號或空白分隔），不再寫死 GOOG／MSFT；找不到同名分頁的代號會列出並略過'},
   {v:'4.25.0',date:'2026-11-26',notes:'✦ 蒙地卡羅頁改版：頂部新增核心配置拉霸（VTI／QQQ／006208／SMH，預設讀 Sheets 核心配置，含現行 A／保守／平衡／積極預設），回測與模擬共用<br>✦ 歷史回測：台幣含息 5／10／15／20 年，年化、期末金額、最大回檔、波動對比現行 A；金額曲線懸停顯示各配置金額與相對現行 A 的差距；方案對照表與「往後滾 5～20 年」試算（同長度歷史／20 年歷史／自訂年化）<br>✦ 蒙地卡羅改為歷史 12 個月區塊重抽（四檔同一段，保留相關性與崩盤），可設報酬打折；新增退休提領階段（月支出依通膨調升、現金緩衝在跌年先用），指標改為「資產撐到 90 歲機率」，並以相同亂數比較各方案在退休年齡 ±2～3 年的成功率<br>✦ 下滑規則可選：45 歲起 SMH 每年降 2pp 轉 VTI；衛星 45 歲起 ≤15%、退休後 ≤10%<br>✦ 「套用為核心配置」兩段式確認後寫入 Sheets 核心配置!A2:C10（RAW，006208 保留前導 0）<br>✦ 修正：核心配置代號 6208 補回 006208，避免 006208 被誤算為衛星；舊版「50 歲前 FIRE 機率」實際計算 55 歲的標示錯誤隨舊模組移除'},
   {v:'4.24.0',date:'2026-11-26',notes:'✦ 市場溫度計 SPX／NDX／SOX 懸停卡改依 Sheets 持股資訊 W 欄「指數歸屬」（SPX/NDX/SOX/SOX-相關/TW）分組，每檔只歸一張卡片，三張曝險可直接相加<br>✦ 修正：VTI 原本依交易所前綴（NYSEARCA）被算進 NDX，NDX 曝險灌到 64.8%；SKHY／AMKR／STX 改列 SOX「相關曝險」（依 Nasdaq 2026/11 成分股名單，三檔都不是 SOX 成分股）<br>✦ 卡片內分三層：成分股／追蹤 ETF／相關曝險，新增「佔組合 %」欄與欄位表頭<br>✦ 同代號合併（股數相加、成本加權平均），GOOG 定期／手動不再出現兩列<br>✦ SOX 卡片分列「直接曝險（成分股＋ETF）」與「含相關曝險」，並提示 006208 內含台積電未計入<br>✦ W 欄空白時前端依舊規則推斷（半導體白名單→SOX、台股→TW、NYSE→SPX、其餘→NDX），不寫回 Sheets'},
@@ -2224,11 +2225,13 @@ function renderCorePanel(){
 }
 
 // === 資產快照 ===
+// v4.25.2：用本機日期（台灣時間），不用 toISOString()（那是 UTC，早上 8 點前會記成前一天）
+function localDateStr(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 async function writeAssetSnapshot(){
   if(!googleToken||!holdingsData.length)return;
   if(snapshotWritten){console.log('[快照] session已寫入，跳過');return;}
   const now=new Date();
-  const dateStr=now.toISOString().split('T')[0];
+  const dateStr=localDateStr(now);
   try{
     // 讀 設定!B11 確認今天是否已寫過（跨裝置 guard）
     const guardRes=await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/${encodeURIComponent('設定!B11')}`,{headers:{Authorization:`Bearer ${googleToken}`}});
@@ -2240,12 +2243,10 @@ async function writeAssetSnapshot(){
     for(const h of holdingsData){const pnl=(h.price-h.cost)*h.shares;const val=h.price*h.shares;if(h.currency==='TWD'){totalTWD+=val;twPnl+=pnl;}else{totalTWD+=val*usdTwd;usdPnl+=pnl;}}
     const totalMW=(totalTWD/10000).toFixed(1);
     const vixVal=indexData.vix?.price?.toFixed(2)||'';
-    // 寫入資產快照
-    const cr=await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/${encodeURIComponent('資產快照!A:A')}`,{headers:{Authorization:`Bearer ${googleToken}`}});
-    const cd=await cr.json();const nr=(cd.values||[]).length+1;
-    const wr=await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/${encodeURIComponent(`資產快照!A${nr}:E${nr}`)}?valueInputOption=USER_ENTERED`,{method:'PUT',headers:{Authorization:`Bearer ${googleToken}`,'Content-Type':'application/json'},body:JSON.stringify({values:[[dateStr,totalMW,usdPnl.toFixed(0),twPnl.toFixed(0),vixVal]]})});
+    // 寫入資產快照（v4.25.2：改用 append 接在最後一筆之後，第 1 列保留給標題列）
+    const wr=await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/${encodeURIComponent('資產快照!A:E')}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,{method:'POST',headers:{Authorization:`Bearer ${googleToken}`,'Content-Type':'application/json'},body:JSON.stringify({values:[[dateStr,totalMW,usdPnl.toFixed(0),twPnl.toFixed(0),vixVal]]})});
     const wd=await wr.json();
-    if(wd.updatedCells){
+    if(wd.updates?.updatedCells){
       // 寫成功後更新 設定!B11 guard
       await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/${encodeURIComponent('設定!B11')}?valueInputOption=USER_ENTERED`,{method:'PUT',headers:{Authorization:`Bearer ${googleToken}`,'Content-Type':'application/json'},body:JSON.stringify({values:[[dateStr]]})});
       snapshotWritten=true;
@@ -3531,7 +3532,7 @@ function renderActionLog(actions){
 async function saveActionLogToSheets(actions){
   if(!googleToken)return;
   try{
-    const now=new Date().toISOString().split('T')[0];
+    const now=localDateStr();
     const rows=actions.map(a=>[now,a.priority,a.type,a.action,a.reason,'待執行']);
     const rangeCheck=await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/${encodeURIComponent('行動紀錄!A:A')}`,{headers:{Authorization:`Bearer ${googleToken}`}});
     const cd=await rangeCheck.json();const nr=(cd.values||[]).length+1;
