@@ -2,7 +2,12 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#080c14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>投資儀錶板</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -334,6 +339,47 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .ng-key-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
 .ng-key-stat{background:var(--bg-base);border:1px solid var(--border);border-radius:6px;padding:8px 12px;text-align:center;}
 </style>
+<style>
+/* v4.30.0 手機直屏 */
+.m-only{display:none;}
+@media(max-width:640px){
+  .m-only{display:block;}
+  nav{overflow:visible;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:8px 12px;}
+  .nav-brand{width:auto;flex:1;}
+  .nav-tabs{position:fixed;left:0;right:0;bottom:0;z-index:150;display:flex;gap:0;margin:0;background:var(--bg-surface);border-top:1px solid var(--border);padding:4px 4px calc(4px + env(safe-area-inset-bottom));}
+  .nav-tabs .nav-tab{flex:1;min-height:48px;padding:4px 0;font-size:12px;}
+  main{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important;}
+  .health-grid{grid-template-columns:1fr!important;}
+  .health-card:focus .health-tooltip{display:block;}
+  main [style*="grid-template-columns:1fr 1fr"],main [style*="grid-template-columns: 1fr 1fr"]{grid-template-columns:1fr!important;}
+  main [style*="grid-template-columns:repeat(3"],main [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr!important;}
+  #coresat-body{grid-template-columns:1fr!important;}
+  #page-holdings.active{display:flex;flex-direction:column;}
+  #page-holdings>*{order:4;}
+  #page-holdings>#sync-status{order:0;}
+  #page-holdings>#total-pnl-card{order:1;}
+  #page-holdings>#list-head{order:2;}
+  #page-holdings>#holdings-list{order:3;margin-bottom:24px;}
+  #total-pnl-card{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;align-items:start;}
+  #total-pnl-card[style*="flex"]{display:grid!important;}
+  .hover-hint{font-size:0!important;}
+  .hover-hint::after{content:"點一下看說明";font-size:11px;}
+  #total-pnl-card .pnl-divider{display:none;}
+  #total-pnl-card>.pnl-more{display:none;}
+  #total-pnl-card.open>.pnl-more{display:block;}
+  #total-pnl-card>#pnl-toggle{grid-column:1/-1;}
+  .holding-entry{grid-template-columns:1fr auto!important;cursor:pointer;}
+  .holding-entry .holding-metrics,.holding-entry .holding-name,.holding-entry .holding-faith,.holding-entry .tech-col,.holding-entry .holding-more{display:none;}
+  .holding-entry.open .holding-metrics{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;}
+  .holding-entry.open .holding-name,.holding-entry.open .holding-faith{display:block;}
+  .holding-entry.open .tech-col{display:block;grid-column:1/-1;}
+  .holding-entry.open .holding-more{display:block;grid-column:1/-1;}
+  .mc-fold{cursor:pointer;min-height:40px;}
+  .mc-fold::before{content:'▾';}
+  .mc-fold.closed::before{content:'▸';}
+  .mc-folded{display:none!important;}
+}
+</style>
 </head>
 <body>
 <nav>
@@ -538,11 +584,11 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   <div class="total-pnl-card" id="total-pnl-card" style="display:none">
     <div><div class="total-pnl-label">總損益（台幣）</div><div class="total-pnl-value" id="total-pnl-twd">—</div><div class="total-pnl-sub" id="total-pnl-twd-pct">—</div></div>
     <div class="pnl-divider"></div>
-    <div><div class="total-pnl-label">美股損益（USD）</div><div class="total-pnl-value" id="total-pnl-usd" style="font-size:22px">—</div><div class="total-pnl-sub" id="total-pnl-usd-pct">—</div></div>
+    <div class="pnl-more"><div class="total-pnl-label">美股損益（USD）</div><div class="total-pnl-value" id="total-pnl-usd" style="font-size:22px">—</div><div class="total-pnl-sub" id="total-pnl-usd-pct">—</div></div>
     <div class="pnl-divider"></div>
-    <div><div class="total-pnl-label">台股損益（TWD）</div><div class="total-pnl-value" id="total-pnl-tw" style="font-size:22px">—</div><div class="total-pnl-sub" id="total-pnl-tw-pct">—</div></div>
+    <div class="pnl-more"><div class="total-pnl-label">台股損益（TWD）</div><div class="total-pnl-value" id="total-pnl-tw" style="font-size:22px">—</div><div class="total-pnl-sub" id="total-pnl-tw-pct">—</div></div>
     <div class="pnl-divider"></div>
-    <div><div class="total-pnl-label">匯兌損益（TWD）</div><div class="total-pnl-value" id="total-pnl-forex" style="font-size:22px">—</div><div class="total-pnl-sub" id="total-pnl-forex-sub">—</div></div>
+    <div class="pnl-more"><div class="total-pnl-label">匯兌損益（TWD）</div><div class="total-pnl-value" id="total-pnl-forex" style="font-size:22px">—</div><div class="total-pnl-sub" id="total-pnl-forex-sub">—</div></div>
     <div class="pnl-divider"></div>
     <div style="min-width:140px">
       <div class="total-pnl-label">FIRE 達成率</div>
@@ -552,6 +598,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
         <div id="fire-pct-bar" style="height:100%;border-radius:2px;width:0%;transition:width 0.6s ease"></div>
       </div>
     </div>
+    <button class="btn-nav m-only" id="pnl-toggle" onclick="this.parentNode.classList.toggle('open')">美股／台股／匯兌 ▾</button>
   </div>
   <div class="charts-row" id="charts-row" style="display:none">
     <div class="chart-card"><div class="chart-title">大類資產分布</div><div class="chart-wrap"><canvas id="chart-category"></canvas></div></div>
@@ -575,7 +622,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
     <div class="section-header"><span class="section-label">核心／衛星配置</span><div class="section-line"></div></div>
     <div id="coresat-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px"></div>
   </div>
-  <div class="section-header"><span class="section-label">持股列表</span><div class="section-line"></div><button class="btn-nav" style="font-size:11px;white-space:nowrap" onclick="syncSheets()">↻ 同步試算表</button></div>
+  <div class="section-header" id="list-head"><span class="section-label">持股列表</span><div class="section-line"></div><button class="btn-nav" style="font-size:11px;white-space:nowrap" onclick="syncSheets()">↻ 同步試算表</button></div>
   <div id="holdings-list"></div>
 </div>
 <!-- 配置健診 PAGE -->
@@ -584,8 +631,8 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   <div class="health-grid" id="health-grid">
     <div class="health-card"><div class="health-card-title">集中度</div><div class="health-signal"><div class="signal-dot" id="sig-conc"></div><div class="signal-value" id="val-conc">—</div></div><div class="signal-desc" id="desc-conc">前3大持股佔比</div></div>
     <div class="health-card"><div class="health-card-title">地區分布</div><div class="health-signal"><div class="signal-dot" id="sig-region"></div><div class="signal-value" id="val-region">—</div></div><div class="signal-desc" id="desc-region">US / TW 比例</div></div>
-    <div class="health-card" style="position:relative;cursor:default;" id="card-valhealth">
-      <div class="health-card-title">估值健康 <span style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
+    <div class="health-card" tabindex="0" style="position:relative;cursor:default;" id="card-valhealth">
+      <div class="health-card-title">估值健康 <span class="hover-hint" style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
       <div class="health-signal"><div class="signal-dot" id="sig-usd"></div><div class="signal-value" id="val-usd">—</div></div>
       <div class="signal-desc" id="desc-usd">高估 / 低估持股數</div>
       <div class="health-tooltip" id="tt-valhealth">
@@ -598,8 +645,8 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       </div>
     </div>
     <div class="health-card"><div class="health-card-title">槓桿風險</div><div class="health-signal"><div class="signal-dot" id="sig-lev"></div><div class="signal-value" id="val-lev">—</div></div><div class="signal-desc" id="desc-lev">槓桿／反向 ETF 曝險</div></div>
-    <div class="health-card" style="position:relative;cursor:default;" id="card-mos">
-      <div class="health-card-title">安全邊際 <span style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
+    <div class="health-card" tabindex="0" style="position:relative;cursor:default;" id="card-mos">
+      <div class="health-card-title">安全邊際 <span class="hover-hint" style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
       <div class="health-signal"><div class="signal-dot" id="sig-cash"></div><div class="signal-value" id="val-cash">—</div></div>
       <div class="signal-desc" id="desc-cash">MOS 不足持股數</div>
       <div class="health-tooltip" id="tt-mos">
@@ -611,8 +658,8 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
         <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">MOS = (合理價 - 現價) / 合理價<br>正數 = 現價低於合理價（有空間）<br>負數 = 現價高於合理價（高估區，暫停加碼）<br>僅計算有 DCF 分頁的個股</div>
       </div>
     </div>
-    <div class="health-card" style="position:relative;cursor:default;" id="card-alloc">
-      <div class="health-card-title">核心／衛星 <span style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
+    <div class="health-card" tabindex="0" style="position:relative;cursor:default;" id="card-alloc">
+      <div class="health-card-title">核心／衛星 <span class="hover-hint" style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
       <div class="health-signal"><div class="signal-dot" id="sig-etf"></div><div class="signal-value" id="val-etf">—</div></div>
       <div class="signal-desc" id="desc-etf">衛星比重 / 核心偏離</div>
       <div class="health-tooltip" id="tt-alloc">
@@ -1109,7 +1156,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.29.0';
+const VERSION='v4.30.0';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1123,6 +1170,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.30.0',date:'2026-12-31',notes:'✦ 手機直屏：底部分頁列、持股清單前移、點一下展開細節、蒙地卡羅段落收合、可加到主畫面'},
   {v:'4.29.0',date:'2026-12-31',notes:'✦ 首頁新增「下一步」卡片<br>✦ 蒙地卡羅加入勞保勞退、大額支出、美股股息預扣稅<br>✦ FIRE 進度含可投資現金<br>✦ 放大最小字級、提高次要文字對比'},
   {v:'4.28.0',date:'2026-12-31',notes:'✦ 配置健診新增壓力測試（股災／半導體重挫／台幣升值），顯示台幣金額，跌幅超過 30% 亮紅燈<br>✦ 新增半導體曝險上限 35%<br>✦ 集中度改看單一公司曝險（上限 15%），寬基 ETF 不計'},
   {v:'4.27.0',date:'2026-12-31',notes:'✦ 個人參數改讀 Sheets「財富規劃」分頁，原始碼不再放年齡、投入、支出與保留現金<br>✦ 修正：中位數 FIRE 年齡改算全部模擬路徑<br>✦ 修正：槓桿／反向 ETF 判定與曝險倍數<br>✦ 修正：快取載入時匯率沿用同步當時的值<br>✦ 往後推算改為今日幣值並扣報酬打折'},
@@ -2541,8 +2589,8 @@ function renderHoldings(){
     if(_th&&_th.fail>0){_borderCol='rgba(248,113,113,0.85)';_bgTint='rgba(248,113,113,0.07)';}
     const invested=h.shares*h.cost*(h.currency==='USD'?usdTwd:1);
     const investedFmt='NT$'+Math.round(invested).toLocaleString();
-    return `<div class="holding-entry" style="border-left:3px solid ${_borderCol};background:var(--bg-card);background-image:linear-gradient(to right,${_bgTint},transparent 120px);" onclick="openThesisModal('${h.ticker}','${h.name.replace(/'/g,"\\'")}')">
-      <div><div style="display:flex;align-items:center;gap:4px"><span class="holding-ticker">${esc(h.ticker)}</span>${ebHTML?'<span style="vertical-align:middle">'+ebHTML+'</span>':''} ${thesisTagHTML}${_thHTML}</div><div class="holding-name">${h.name}</div><div style="margin-top:4px">${fHTML}</div></div>
+    return `<div class="holding-entry" style="border-left:3px solid ${_borderCol};background:var(--bg-card);background-image:linear-gradient(to right,${_bgTint},transparent 120px);" onclick="tapHolding(this,'${h.ticker}','${h.name.replace(/'/g,"\\'")}')">
+      <div><div style="display:flex;align-items:center;gap:4px"><span class="holding-ticker">${esc(h.ticker)}</span>${ebHTML?'<span style="vertical-align:middle">'+ebHTML+'</span>':''} ${thesisTagHTML}${_thHTML}</div><div class="holding-name">${h.name}</div><div class="holding-faith" style="margin-top:4px">${fHTML}</div></div>
       <div class="holding-metrics">
         <div style="width:90px;flex-shrink:0"><div class="h-metric-label">持有股數</div><div class="h-metric-value">${h.shares%1===0?h.shares:h.shares.toFixed(3)}</div></div>
         <div style="width:110px;flex-shrink:0"><div class="h-metric-label">成本均價</div><div class="h-metric-value">${curr}${h.cost.toLocaleString()}</div></div>
@@ -2550,11 +2598,15 @@ function renderHoldings(){
         <div style="width:110px;flex-shrink:0"><div class="h-metric-label">投入金額</div><div class="h-metric-value" style="color:var(--text-secondary)">${investedFmt}</div></div>
       </div>
       <div class="tech-col">${techHTML}</div>
-      <div class="holding-pnl"><div class="pnl-value" style="color:${col}">${sign}${curr}${Math.abs(pnl).toLocaleString(undefined,{maximumFractionDigits:0})}</div><div class="pnl-pct" style="color:${col}">${sign}${pct}%</div></div>
+      <div class="holding-pnl"><div class="pnl-value" style="color:${col}">${sign}${curr}${Math.abs(pnl).toLocaleString(undefined,{maximumFractionDigits:0})}</div><div class="pnl-pct" style="color:${col}">${sign}${pct}%</div><div class="m-only" style="font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)">NT$${Math.round(h.shares*h.price*(h.currency==='USD'?usdTwd:1)).toLocaleString()}</div></div>
+      <div class="holding-more"><button class="btn-nav" style="width:100%;min-height:40px" onclick="event.stopPropagation();openThesisModal('${h.ticker}','${h.name.replace(/'/g,"\\'")}')">論文與檢核</button></div>
     </div>`;
   }).join('');
 }
 
+const isPhone=()=>window.matchMedia('(max-width:640px)').matches;
+// 手機：點一下展開細節；桌機：直接開論文
+function tapHolding(row,ticker,name){if(isPhone())row.classList.toggle('open');else openThesisModal(ticker,name);}
 function renderTechIndicators(h){
   let html='';
   if(h.pe!=null&&h.peL!=null&&h.peH!=null&&h.peH>h.peL){const pos=Math.max(0,Math.min(100,((h.pe-h.peL)/(h.peH-h.peL))*100));const mc=pos<33?'#34d399':pos<66?'#fbbf24':'#f87171';html+=`<div class="tech-row"><span class="tech-label">PE位階</span><div class="tech-track" style="background:linear-gradient(to right,#34d399,#fbbf24,#f87171)"><div class="tech-dot" style="left:${pos}%;background:${mc}"></div></div><span class="tech-val">${h.pe.toFixed(1)}x</span></div>`;}
@@ -4723,9 +4775,19 @@ function runSim(){
 // ── 綁定 ──
 const fmts={'mc-curAge':v=>v+' 歲','mc-initAsset':v=>v.toLocaleString()+' 萬','mc-dca':v=>v.toFixed(1)+' 萬','mc-dcaGrow':v=>v.toFixed(1)+'%','mc-retAge':v=>v+' 歲','mc-spend':v=>v.toFixed(1)+' 萬','mc-inflation':v=>v.toFixed(1)+'%','mc-haircut':v=>'-'+v.toFixed(1)+' pp','mc-sat':v=>v+'%','mc-satNoise':v=>v+'%','mc-buffer':v=>v.toFixed(1)+' 年','mc-simN':v=>v.toLocaleString()};
 function showVal(id){const el=$(id),o=$(id+'V');if(el&&o)o.textContent=fmts[id](+el.value);}
+// 手機直屏：段落標題可收合；執行按鈕與結果不收
+function foldSections(){
+  if(!window.matchMedia('(max-width:640px)').matches)return;
+  document.querySelectorAll('.mc-sec').forEach((h,i)=>{
+    const body=[];for(let n=h.nextElementSibling;n&&!n.classList.contains('mc-sec')&&n.id!=='mc-run';n=n.nextElementSibling)body.push(n);
+    const set=closed=>{h.classList.toggle('closed',closed);body.forEach(n=>n.classList.toggle('mc-folded',closed));};
+    h.classList.add('mc-fold');set(true);
+    h.addEventListener('click',()=>set(!h.classList.contains('closed')));
+  });
+}
 function init(){
   if(inited)return;inited=true;
-  renderControls();
+  renderControls();foldSections();
   Object.keys(fmts).forEach(id=>{showVal(id);$(id).addEventListener('input',()=>{showVal(id);if(['mc-curAge','mc-initAsset','mc-dca','mc-haircut','mc-inflation'].includes(id))refreshAll();});});
   $('mc-faders').addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('mc-w-')){W[t.id.slice(5)]=+t.value;refreshAll();}});
   $('mc-presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
