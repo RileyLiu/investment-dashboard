@@ -1161,7 +1161,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.32.0';
+const VERSION='v4.33.0';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1175,6 +1175,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.33.0',date:'2026-12-31',notes:'✦ 單一公司曝險穿透 QQQ／VTI／SMH／006208 主要成分股；半導體權重依 2026/12 資料更新<br>✦ 修正：大額買賣時資產快照不再被當成離群值<br>✦ 現金進度條顯示預備金達成度'},
   {v:'4.32.0',date:'2026-12-31',notes:'✦ 巴菲特指標最新點改用與歷史相同的非金融企業市值口徑<br>✦ 安全邊際、估值位階、位置條統一用持股現價'},
   {v:'4.31.0',date:'2026-12-31',notes:'✦ 修正：論文庫未讀到前不可編輯；未設狀態不再預設成立<br>✦ 修正：缺 52 週資料時不再顯示推估區間<br>✦ 持股名稱與代號跳脫'},
   {v:'4.30.0',date:'2026-12-31',notes:'✦ 手機直屏：底部分頁列、持股清單前移、點一下展開細節、蒙地卡羅段落收合、可加到主畫面'},
@@ -2245,6 +2246,8 @@ function updateAllocCards(meta){
     renderAllocTip('alloc-etf-tip',eRows,eTarget>0?eTarget*eActualPct/100:sumOf(eRows),eTarget,eGap,eActualPct);
   }
   const d萬=(deployable/10000).toFixed(0),p萬=((meta.pureCash||0)/10000).toFixed(0),r萬=(reserveCash/10000).toFixed(0);
+  const cashBar=document.getElementById('alloc-cash-bar');
+  if(cashBar){const pc=reserveCash>0?Math.min(100,(meta.pureCash||0)/reserveCash*100):0;cashBar.style.width=pc+'%';cashBar.style.background=pc<100?'var(--red)':'var(--green)';cashBar.parentNode.title=`預備金達成 ${pc.toFixed(0)}%`;}
   document.getElementById('alloc-cash-val').textContent=deployable==null?'—':'NT$'+d萬+'萬';
   document.getElementById('alloc-cash-sub').textContent=deployable==null?`現金 NT$${p萬}萬 · 未設定預備金（財富規劃 C2、C4）`:`現金 NT$${p萬}萬 · 保留 NT$${r萬}萬`;
   if(meta.vix!=null&&!indexData.vix){
@@ -2331,17 +2334,29 @@ function computeTsmc(holdings,weights,cap){
 }
 // v4.28.0 實際持股風險。半導體權重為粗估值（非即時），個股與半導體 ETF 以 100% 計
 const RISK={singleCap:15,semiCap:35,ddLine:30};
-const SEMI_WEIGHT={QQQ:30,TQQQ:30,QLD:30,VTI:12,VOO:12,SPY:12,'006208':65,'0050':65,'00631L':65,'00675L':65,'00685L':65,SOXX:100,SOXL:100,SOXS:100};
+const SEMI_WEIGHT={QQQ:25,TQQQ:25,QLD:25,VTI:12,VOO:12,SPY:12,SMH:95,'006208':71,'0050':71,'00631L':71,'00675L':71,'00685L':71,SOXX:100,SOXL:100,SOXS:100};
+// 主要成分股權重%（2026/12 下旬；VTI 為 11/30）。006208 取自富邦官網，其餘取自第三方彙整站；每季更新
+const ETF_AS_OF='2026/12';
+const ETF_HOLDINGS={
+  QQQ:{AAPL:7.55,MSFT:5.19,NVDA:5.11,GOOG:4.92,AMZN:4.48,AVGO:4.30,META:3.61,AMD:3.45,TSLA:3.43,MU:3.27,AMAT:1.03,QCOM:0.76,MRVL:0.61,ASML:0.55},
+  VTI:{AAPL:7.31,MSFT:5.12,NVDA:4.94,GOOG:4.38,AMZN:3.55,AVGO:2.18,META:1.98,TSLA:1.65,MU:1.10,V:1.03,AMD:0.99,UNH:0.45,ANET:0.36,AMAT:0.33,QCOM:0.24,MRVL:0.20},
+  SMH:{NVDA:15.10,'2330':8.69,AVGO:7.93,AMD:5.32,ASML:5.15,MU:4.86,QCOM:4.42,AMAT:4.04,MRVL:3.98},
+  '006208':{'2330':59.94}
+};
+const ETF_ALIAS={TQQQ:'QQQ',QLD:'QQQ','0050':'006208','00631L':'006208','00675L':'006208','00685L':'006208'};
 function computeRisk(holdings,tsmWeights,fx){
   const rows=holdings.map(h=>({t:h.ticker,type:h.type,usd:h.currency==='USD',v:h.price*h.shares*(h.currency==='USD'?fx:1),lev:leverageOf(h.ticker)||1})).filter(r=>r.v>0);
   const total=rows.reduce((a,r)=>a+r.v,0);if(!(total>0))return null;
-  const semiW=t=>SOX_TICKERS.includes(t)?1:(SEMI_WEIGHT[t]||0)/100;
+  const semiW=t=>SEMI_WEIGHT[t]!=null?SEMI_WEIGHT[t]/100:SOX_TICKERS.includes(t)?1:0;
   // 單一公司：只算個股（含 2330 穿透），ETF 不算單一標的
   const co=new Map();
+  const add=(t,v)=>{const k=t==='GOOGL'?'GOOG':t;co.set(k,(co.get(k)||0)+v);};
   for(const r of rows){
-    if(r.type==='growth'&&r.t!=='SMH')co.set(r.t,(co.get(r.t)||0)+r.v);
-    const w=r.t!=='2330'&&tsmWeights&&tsmWeights[r.t];
-    if(w>0)co.set('2330',(co.get('2330')||0)+r.v*w/100);
+    if(r.type==='growth'&&r.t!=='SMH')add(r.t,r.v);
+    const w={...(ETF_HOLDINGS[ETF_ALIAS[r.t]||r.t]||{})};
+    if(tsmWeights&&tsmWeights[r.t]>0)w['2330']=tsmWeights[r.t]; // 試算表的台積電權重優先
+    if(r.t==='2330')continue;
+    for(const[t,pc]of Object.entries(w))add(t,r.v*pc/100*Math.max(0,r.lev));
   }
   const companies=[...co].map(([t,v])=>({t,pct:v/total*100})).sort((a,b)=>b.pct-a.pct);
   const semiPct=rows.reduce((a,r)=>a+r.v*semiW(r.t)*r.lev,0)/total*100;
@@ -2366,7 +2381,7 @@ function renderRiskPanel(){
     ${k.scenarios.map(x=>row(x.name,`${wan(x.loss)}（${(-x.pct).toFixed(0)}%）`,col(x.pct,RISK.ddLine))).join('')}
     ${row('半導體曝險（估計）',`${k.semiPct.toFixed(0)}% / 上限 ${RISK.semiCap}%`,col(k.semiPct,RISK.semiCap))}
     ${row('單一公司最高'+(top?` · ${esc(top.t)}`:''),`${top?top.pct.toFixed(0):0}% / 上限 ${RISK.singleCap}%`,col(top?top.pct:0,RISK.singleCap))}
-    <div style="font-size:11px;color:var(--text-secondary);margin-top:8px;line-height:1.7">紅燈＝跌幅超過 ${RISK.ddLine}% 或超過上限。分母是持股市值（不含銀行現金）。情境是假設值，不是預測。<br>ETF 內含的公司只穿透台積電；半導體權重為粗估。${coreCfg.tsmW?'':'<br>讀不到 核心配置!G:H，台積電未穿透。'}</div></div>`;
+    <div style="font-size:11px;color:var(--text-secondary);margin-top:8px;line-height:1.7">紅燈＝跌幅超過 ${RISK.ddLine}% 或超過上限。分母是持股市值（不含銀行現金）。情境是假設值，不是預測。<br>已穿透 QQQ、VTI、SMH、006208 的主要成分股（${ETF_AS_OF}，VTI 為 11 月底），其他 ETF 未穿透。${coreCfg.tsmW?'':'<br>讀不到 核心配置!G:H，台積電未穿透。'}</div></div>`;
 }
 // v4.29.0 下一步：依序 預備金 → 風險超限 → 核心缺口 → 衛星便宜
 function nextSteps(x){
@@ -2459,10 +2474,13 @@ async function fetchAssetSnapshots(){
     const med=a=>{const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;};
     const dropped=[];
     const kept=rows.filter((r,i)=>{
-      const nb=[...rows.slice(Math.max(0,i-3),i),...rows.slice(i+1,i+4)].map(x=>x.total);
+      const near=[...rows.slice(Math.max(0,i-3),i),...rows.slice(i+1,i+4)];
+      // v4.33.0：有總資產(含現金)就用它比，大額買賣才不會被當成離群值
+      const key=r.grand>0?'grand':'total';
+      const nb=near.map(x=>x[key]).filter(v=>v>0);
       if(nb.length<3)return true;
       const m=med(nb);if(!(m>0))return true;
-      const off=Math.abs(r.total-m)/m>0.35;if(off)dropped.push(`${r.date}(${r.total})`);return !off;
+      const off=Math.abs(r[key]-m)/m>0.35;if(off)dropped.push(`${r.date}(${r[key]})`);return !off;
     });
     if(dropped.length)console.log('[快照] 排除離群值：',dropped.join(', '));
     return kept;
