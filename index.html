@@ -622,6 +622,8 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       </div>
     </div>
   </div>
+  <div class="section-header" style="margin-top:8px"><span class="section-label">壓力測試</span><div class="section-line"></div></div>
+  <div id="risk-stress" style="margin-bottom:20px"><div style="color:var(--text-muted);font-family:var(--font-mono);font-size:11px">同步持股後顯示</div></div>
   <!-- 估值健康 -->
   <div class="section-header" style="margin-top:8px"><span class="section-label">估值健康</span><div class="section-line"></div></div>
   <div id="valuation-health" style="margin-bottom:20px"><div style="color:var(--text-muted);font-family:var(--font-mono);font-size:11px">同步持股後顯示</div></div>
@@ -1098,7 +1100,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.27.0';
+const VERSION='v4.28.0';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1112,6 +1114,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.28.0',date:'2026-12-31',notes:'✦ 配置健診新增壓力測試（股災／半導體重挫／台幣升值），顯示台幣金額，跌幅超過 30% 亮紅燈<br>✦ 新增半導體曝險上限 35%<br>✦ 集中度改看單一公司曝險（上限 15%），寬基 ETF 不計'},
   {v:'4.27.0',date:'2026-12-31',notes:'✦ 個人參數改讀 Sheets「財富規劃」分頁，原始碼不再放年齡、投入、支出與保留現金<br>✦ 修正：中位數 FIRE 年齡改算全部模擬路徑<br>✦ 修正：槓桿／反向 ETF 判定與曝險倍數<br>✦ 修正：快取載入時匯率沿用同步當時的值<br>✦ 往後推算改為今日幣值並扣報酬打折'},
   {v:'4.26.0',date:'2026-12-22',notes:'✦ 新增「績效（含現金）」：XIRR 與核心 ETF 基準，2027/1/1 起算，存提款記在「資金流水」分頁<br>✦ 核心／衛星區新增台積電穿透（上限 25%，超過提示停買 2330）<br>✦ FIRE 目標改為動態：月支出 × 25 年並隨通膨調整<br>✦ 資產快照改由 GAS 每日寫入（含現金與總資產），網頁不再寫<br>✦ 有論文但沒檢核日期的持股顯示「尚未檢核」<br>✦ 修正行動紀錄寫入失敗沒有提示'},
   {v:'4.25.3',date:'2026-12-11',notes:'✦ FIRE 進度改用實際持股市值（資產快照最新一筆）÷ 財富規劃 C29 安全門檻；原本分子是 C21（當年規劃年末金額），顯示的是規劃進度而非實際進度'},
@@ -2248,6 +2251,45 @@ function computeTsmc(holdings,weights,cap){
   if(!(total>0))return null;
   const pct=(direct+via)/total*100;
   return{pct,cap,direct:direct/total*100,parts:parts.map(p=>({ticker:p.ticker,pct:p.val/total*100})),lv:pct>=cap?'red':pct>=cap-2?'yellow':'green'};
+}
+// v4.28.0 實際持股風險。半導體權重為粗估值（非即時），個股與半導體 ETF 以 100% 計
+const RISK={singleCap:15,semiCap:35,ddLine:30};
+const SEMI_WEIGHT={QQQ:30,TQQQ:30,QLD:30,VTI:12,VOO:12,SPY:12,'006208':65,'0050':65,'00631L':65,'00675L':65,'00685L':65,SOXX:100,SOXL:100,SOXS:100};
+function computeRisk(holdings,tsmWeights,fx){
+  const rows=holdings.map(h=>({t:h.ticker,type:h.type,usd:h.currency==='USD',v:h.price*h.shares*(h.currency==='USD'?fx:1),lev:leverageOf(h.ticker)||1})).filter(r=>r.v>0);
+  const total=rows.reduce((a,r)=>a+r.v,0);if(!(total>0))return null;
+  const semiW=t=>SOX_TICKERS.includes(t)?1:(SEMI_WEIGHT[t]||0)/100;
+  // 單一公司：只算個股（含 2330 穿透），ETF 不算單一標的
+  const co=new Map();
+  for(const r of rows){
+    if(r.type==='growth'&&r.t!=='SMH')co.set(r.t,(co.get(r.t)||0)+r.v);
+    const w=r.t!=='2330'&&tsmWeights&&tsmWeights[r.t];
+    if(w>0)co.set('2330',(co.get('2330')||0)+r.v*w/100);
+  }
+  const companies=[...co].map(([t,v])=>({t,pct:v/total*100})).sort((a,b)=>b.pct-a.pct);
+  const semiPct=rows.reduce((a,r)=>a+r.v*semiW(r.t)*r.lev,0)/total*100;
+  // 壓力情境：回傳損失金額（正數＝虧）
+  const hit=(r,shock)=>r.v*Math.min(1,shock*r.lev);
+  const sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const scenarios=[
+    {name:'股災：寬基 -30%、個股 -40%、半導體 -45%',loss:sum(r=>r.type==='cash'?0:hit(r,SOX_TICKERS.includes(r.t)?0.45:r.type==='growth'?0.4:0.3))},
+    {name:'半導體 -40%，其他不動',loss:sum(r=>hit(r,0.4*semiW(r.t)))},
+    {name:'台幣升值 10%（美元資產換回台幣縮水）',loss:sum(r=>r.usd?r.v*0.1:0)}
+  ].map(x=>({...x,pct:x.loss/total*100}));
+  return{total,companies,semiPct,scenarios};
+}
+function renderRiskPanel(){
+  const box=el('risk-stress');if(!box)return;
+  const k=computeRisk(holdingsData,coreCfg.tsmW,usdTwd);if(!k)return;
+  const wan=n=>(n<0?'+':'−')+'NT$'+Math.abs(n/10000).toFixed(0)+'萬';
+  const col=(x,cap)=>x>cap?'var(--red)':x>cap*0.8?'var(--yellow)':'var(--green)';
+  const row=(a,b,c)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)"><span>${a}</span><span style="color:${c};white-space:nowrap">● ${b}</span></div>`;
+  const top=k.companies[0];
+  box.innerHTML=`<div class="alloc-card" style="font-family:var(--font-mono);font-size:12px">
+    ${k.scenarios.map(x=>row(x.name,`${wan(x.loss)}（${(-x.pct).toFixed(0)}%）`,col(x.pct,RISK.ddLine))).join('')}
+    ${row('半導體曝險（估計）',`${k.semiPct.toFixed(0)}% / 上限 ${RISK.semiCap}%`,col(k.semiPct,RISK.semiCap))}
+    ${row('單一公司最高'+(top?` · ${esc(top.t)}`:''),`${top?top.pct.toFixed(0):0}% / 上限 ${RISK.singleCap}%`,col(top?top.pct:0,RISK.singleCap))}
+    <div style="font-size:10px;color:var(--text-secondary);margin-top:8px;line-height:1.7">紅燈＝跌幅超過 ${RISK.ddLine}% 或超過上限。分母是持股市值（不含銀行現金）。情境是假設值，不是預測。<br>ETF 內含的公司只穿透台積電；半導體權重為粗估。${coreCfg.tsmW?'':'<br>讀不到 核心配置!G:H，台積電未穿透。'}</div></div>`;
 }
 function tsmcCardHTML(){
   const t=computeTsmc(holdingsData,coreCfg.tsmW,coreCfg.tsmCap);
@@ -3552,14 +3594,11 @@ function renderHealthPage(meta){
     const v=el('val-'+id);if(v)v.textContent=value;
     const dd=el('desc-'+id);if(dd)dd.textContent=desc;
   }
-  // 1. 集中度：前3大持股
-  // v4.22.3：同代號多列（定期／手動）先合併再排序
-  const byTk=new Map();
-  for(const h of holdingsData){const v=h.price*h.shares*(h.currency==='USD'?usdTwd:1);byTk.set(h.ticker,(byTk.get(h.ticker)||0)+v);}
-  const sorted=[...byTk.entries()].map(([ticker,val])=>({ticker,val})).sort((a,b)=>b.val-a.val);
-  const top3=sorted.slice(0,3).reduce((s,x)=>s+x.val,0);
-  const concPct=top3/totalTWD*100;
-  setSig('conc',concPct>65?'red':concPct>50?'yellow':'green',`${concPct.toFixed(0)}%`,`前3：${sorted.slice(0,3).map(x=>x.ticker).join('/')}`);
+  // 1. 集中度（v4.28.0）：單一公司曝險，寬基 ETF 不算單一標的
+  const rk=computeRisk(holdingsData,coreCfg.tsmW,usdTwd);
+  const top=rk&&rk.companies[0],topPct=top?top.pct:0;
+  setSig('conc',topPct>RISK.singleCap?'red':topPct>RISK.singleCap*0.8?'yellow':'green',`${topPct.toFixed(0)}%`,top?`單一公司最高：${rk.companies.slice(0,3).map(x=>x.t).join('/')}`:'無個股');
+  renderRiskPanel();
   // 2. 地區分布
   const usdTWD=holdingsData.filter(h=>h.currency==='USD').reduce((s,h)=>s+h.price*h.shares*usdTwd,0);
   const usdPct=usdTWD/totalTWD*100,twPct=100-usdPct;
