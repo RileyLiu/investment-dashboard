@@ -374,6 +374,11 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   .holding-entry.open .holding-name,.holding-entry.open .holding-faith{display:block;}
   .holding-entry.open .tech-col{display:block;grid-column:1/-1;}
   .holding-entry.open .holding-more{display:block;grid-column:1/-1;}
+  #page-risk{padding:0!important;}
+  #page-risk div[style*="display:flex"],.valcycle-title{flex-wrap:wrap;}
+  #page-risk button{white-space:nowrap;}
+  .valcycle-header{flex-wrap:wrap;gap:8px;}
+  .valcycle-title{flex:1 0 100%;}
   .mc-fold{cursor:pointer;min-height:40px;}
   .mc-fold::before{content:'▾';}
   .mc-fold.closed::before{content:'▸';}
@@ -1156,7 +1161,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.30.0';
+const VERSION='v4.31.0';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1170,6 +1175,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.31.0',date:'2026-12-31',notes:'✦ 修正：論文庫未讀到前不可編輯；未設狀態不再預設成立<br>✦ 修正：缺 52 週資料時不再顯示推估區間<br>✦ 持股名稱與代號跳脫'},
   {v:'4.30.0',date:'2026-12-31',notes:'✦ 手機直屏：底部分頁列、持股清單前移、點一下展開細節、蒙地卡羅段落收合、可加到主畫面'},
   {v:'4.29.0',date:'2026-12-31',notes:'✦ 首頁新增「下一步」卡片<br>✦ 蒙地卡羅加入勞保勞退、大額支出、美股股息預扣稅<br>✦ FIRE 進度含可投資現金<br>✦ 放大最小字級、提高次要文字對比'},
   {v:'4.28.0',date:'2026-12-31',notes:'✦ 配置健診新增壓力測試（股災／半導體重挫／台幣升值），顯示台幣金額，跌幅超過 30% 亮紅燈<br>✦ 新增半導體曝險上限 35%<br>✦ 集中度改看單一公司曝險（上限 15%），寬基 ETF 不計'},
@@ -1557,7 +1563,7 @@ async function fetchIndexQuote(id,symbol){
       let pct=Number.isFinite(q.changePct)?q.changePct:null;
       if((chg==null||pct==null)&&Number.isFinite(q.prevClose)&&q.prevClose>0){chg=q.price-q.prevClose;pct=chg/q.prevClose*100;}
       if(chg==null||pct==null){chg=null;pct=null;}
-      indexData[id]={price:q.price,change:chg,changePct:pct,low52:q.low52||q.price*0.7,high52:q.high52||q.price*1.3};
+      indexData[id]={price:q.price,change:chg,changePct:pct,low52:q.low52||null,high52:q.high52||null};
       renderIndexCell(id,indexData[id],false);
     }
   }catch(e){_logErr('L1128',e);}
@@ -2589,8 +2595,8 @@ function renderHoldings(){
     if(_th&&_th.fail>0){_borderCol='rgba(248,113,113,0.85)';_bgTint='rgba(248,113,113,0.07)';}
     const invested=h.shares*h.cost*(h.currency==='USD'?usdTwd:1);
     const investedFmt='NT$'+Math.round(invested).toLocaleString();
-    return `<div class="holding-entry" style="border-left:3px solid ${_borderCol};background:var(--bg-card);background-image:linear-gradient(to right,${_bgTint},transparent 120px);" onclick="tapHolding(this,'${h.ticker}','${h.name.replace(/'/g,"\\'")}')">
-      <div><div style="display:flex;align-items:center;gap:4px"><span class="holding-ticker">${esc(h.ticker)}</span>${ebHTML?'<span style="vertical-align:middle">'+ebHTML+'</span>':''} ${thesisTagHTML}${_thHTML}</div><div class="holding-name">${h.name}</div><div class="holding-faith" style="margin-top:4px">${fHTML}</div></div>
+    return `<div class="holding-entry" style="border-left:3px solid ${_borderCol};background:var(--bg-card);background-image:linear-gradient(to right,${_bgTint},transparent 120px);" onclick="tapHolding(this,'${esc(jsq(h.ticker))}','${esc(jsq(h.name))}')">
+      <div><div style="display:flex;align-items:center;gap:4px"><span class="holding-ticker">${esc(h.ticker)}</span>${ebHTML?'<span style="vertical-align:middle">'+ebHTML+'</span>':''} ${thesisTagHTML}${_thHTML}</div><div class="holding-name">${esc(h.name)}</div><div class="holding-faith" style="margin-top:4px">${fHTML}</div></div>
       <div class="holding-metrics">
         <div style="width:90px;flex-shrink:0"><div class="h-metric-label">持有股數</div><div class="h-metric-value">${h.shares%1===0?h.shares:h.shares.toFixed(3)}</div></div>
         <div style="width:110px;flex-shrink:0"><div class="h-metric-label">成本均價</div><div class="h-metric-value">${curr}${h.cost.toLocaleString()}</div></div>
@@ -2599,7 +2605,7 @@ function renderHoldings(){
       </div>
       <div class="tech-col">${techHTML}</div>
       <div class="holding-pnl"><div class="pnl-value" style="color:${col}">${sign}${curr}${Math.abs(pnl).toLocaleString(undefined,{maximumFractionDigits:0})}</div><div class="pnl-pct" style="color:${col}">${sign}${pct}%</div><div class="m-only" style="font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)">NT$${Math.round(h.shares*h.price*(h.currency==='USD'?usdTwd:1)).toLocaleString()}</div></div>
-      <div class="holding-more"><button class="btn-nav" style="width:100%;min-height:40px" onclick="event.stopPropagation();openThesisModal('${h.ticker}','${h.name.replace(/'/g,"\\'")}')">論文與檢核</button></div>
+      <div class="holding-more"><button class="btn-nav" style="width:100%;min-height:40px" onclick="event.stopPropagation();openThesisModal('${esc(jsq(h.ticker))}','${esc(jsq(h.name))}')">論文與檢核</button></div>
     </div>`;
   }).join('');
 }
@@ -2607,6 +2613,8 @@ function renderHoldings(){
 const isPhone=()=>window.matchMedia('(max-width:640px)').matches;
 // 手機：點一下展開細節；桌機：直接開論文
 function tapHolding(row,ticker,name){if(isPhone())row.classList.toggle('open');else openThesisModal(ticker,name);}
+// 放進 onclick 單引號字串前先跳脫（之後還要再過 esc）
+const jsq=v=>String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
 function renderTechIndicators(h){
   let html='';
   if(h.pe!=null&&h.peL!=null&&h.peH!=null&&h.peH>h.peL){const pos=Math.max(0,Math.min(100,((h.pe-h.peL)/(h.peH-h.peL))*100));const mc=pos<33?'#34d399':pos<66?'#fbbf24':'#f87171';html+=`<div class="tech-row"><span class="tech-label">PE位階</span><div class="tech-track" style="background:linear-gradient(to right,#34d399,#fbbf24,#f87171)"><div class="tech-dot" style="left:${pos}%;background:${mc}"></div></div><span class="tech-val">${h.pe.toFixed(1)}x</span></div>`;}
@@ -3576,21 +3584,24 @@ function closeModal(id){el(id).classList.remove('open');}
 ['analysis-modal','settings-modal','thesis-modal','changelog-modal'].forEach(id=>{el(id).addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal(id);});});
 
 // === THESIS ===
+let thesisLoaded=false;
 async function loadThesisFromSheets(){
   if(!googleToken)return;
   try{
     const r=await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/${encodeURIComponent('論文庫!A2:F200')}`,{headers:{Authorization:`Bearer ${googleToken}`}});
-    const d=await r.json();thesisCache={};
+    if(!r.ok)throw new Error('論文庫 HTTP '+r.status);
+    const d=await r.json();thesisCache={};thesisLoaded=true;
     let _ri=1;
-    for(const row of(d.values||[])){_ri++;const t=(row[0]||'').trim();if(!t)continue;const sm=THESIS_READ_MAP;const rawStat=(row[3]||'').trim();const _st=row[2]||'';thesisCache[t]={thesis:row[1]||'',sellTrigger:_st,status:sm[rawStat]||null,health:parseThesisHealth(_st),faith:(row[5]||'').toString().trim(),_row:_ri};}
+    for(const row of(d.values||[])){_ri++;const t=(row[0]||'').trim();if(!t)continue;const sm=THESIS_READ_MAP;const rawStat=(row[3]||'').trim();const _st=row[2]||'';thesisCache[t]={thesis:row[1]||'',sellTrigger:_st,status:sm[rawStat]||null,rawStatus:rawStat,health:parseThesisHealth(_st),faith:(row[5]||'').toString().trim(),_row:_ri};}
     await migrateFaithCheckToSheets();
   }catch(e){_logErr('L2309',e);}
 }
 function openThesisModal(ticker,name){
+  if(googleToken&&!thesisLoaded){showToast('論文庫還沒讀到，稍後再開');loadThesisFromSheets();return;}
   currentThesisTicker=ticker;el('thesis-ticker').textContent=`${ticker} — ${name}`;
   const d=thesisCache[ticker]||{};
   el('thesis-input').value=d.thesis||'';el('sell-trigger-input').value=d.sellTrigger||'';
-  setThesisStatus(d.status||'yes');el('thesis-modal').classList.add('open');
+  setThesisStatus(d.status||null);el('thesis-modal').classList.add('open');
 }
 function setThesisStatus(v){thesisStatus=v;['yes','partial','adjust','no'].forEach(x=>{const e=el('ts-'+x);if(e)e.style.opacity=x===v?'1':'0.35';});}
 function saveThesis(){
@@ -3630,7 +3641,7 @@ function thesisHealthBadgeHTML(h){
 async function saveThesisToSheets(ticker,thesis,st,status){
   try{
     const rows=await awReadThesisRows();const idx=awFindRow(rows,ticker);
-    await awWriteThesis(rows,idx,ticker,thesis,st,THESIS_LABEL[status]||THESIS_LABEL.partial);
+    await awWriteThesis(rows,idx,ticker,thesis,st,THESIS_LABEL[status]||(thesisCache[ticker]&&thesisCache[ticker].rawStatus)||'');
   }catch(e){console.error('saveThesisToSheets',e);showToast('寫入論文庫失敗：'+e.message);}
 }
 async function syncAllThesisToSheets(){await loadThesisFromSheets();}
