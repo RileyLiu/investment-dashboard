@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg-base:#080c14;--bg-surface:#0d1526;--bg-card:#111d30;--bg-card-hover:#162238;--bg-elevated:#1a2840;--border:#1e3050;--border-bright:#2a4570;--accent:#38bdf8;--accent-dim:#0ea5e940;--accent-glow:#38bdf820;--green:#34d399;--green-dim:#34d39920;--red:#f87171;--red-dim:#f8717120;--yellow:#fbbf24;--yellow-dim:#fbbf2420;--purple:#a78bfa;--text-primary:#e2eaf4;--text-secondary:#7a9abf;--text-muted:#3d5875;--font-mono:'IBM Plex Mono',monospace;--font-sans:'IBM Plex Sans',sans-serif;}
+:root{--bg-base:#080c14;--bg-surface:#0d1526;--bg-card:#111d30;--bg-card-hover:#162238;--bg-elevated:#1a2840;--border:#1e3050;--border-bright:#2a4570;--accent:#38bdf8;--accent-dim:#0ea5e940;--accent-glow:#38bdf820;--green:#34d399;--green-dim:#34d39920;--red:#f87171;--red-dim:#f8717120;--yellow:#fbbf24;--yellow-dim:#fbbf2420;--purple:#a78bfa;--text-primary:#e2eaf4;--text-secondary:#7a9abf;--text-muted:#7591b8;--font-mono:'IBM Plex Mono',monospace;--font-sans:'IBM Plex Sans',sans-serif;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans);min-height:100vh;overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:0.3;pointer-events:none;z-index:0;}
@@ -17,23 +17,23 @@ nav{position:sticky;top:0;z-index:100;background:#080c14ee;backdrop-filter:blur(
 .nav-brand::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px var(--accent);animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
 .nav-tabs{display:flex;gap:2px;}
-.nav-tab{padding:6px 16px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;border:1px solid transparent;border-radius:4px;transition:all 0.2s;background:none;}
+.nav-tab{white-space:nowrap;padding:6px 16px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;border:1px solid transparent;border-radius:4px;transition:all 0.2s;background:none;}
 .nav-tab:hover{color:var(--text-secondary);border-color:var(--border);}
 .nav-tab.active{color:var(--accent);border-color:var(--accent-dim);background:var(--accent-glow);}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
-.status-pill{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);padding:4px 10px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;}
+.status-pill{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);padding:4px 10px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;}
 .status-dot{width:5px;height:5px;border-radius:50%;background:var(--red);}
 .status-dot.on{background:var(--green);box-shadow:0 0 6px var(--green);}
-.btn-nav{padding:5px 12px;font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border);border-radius:4px;cursor:pointer;transition:all 0.2s;}
+.btn-nav{padding:5px 12px;font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border);border-radius:4px;cursor:pointer;transition:all 0.2s;}
 .btn-nav:hover{border-color:var(--accent);color:var(--accent);}
 main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 auto;}
 .page{display:none;}.page.active{display:block;animation:fadeIn 0.3s ease;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .section-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
-.section-label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;}
+.section-label{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;}
 .section-line{flex:1;height:1px;background:var(--border);}
 .alloc-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
-.alloc-label{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
+.alloc-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
 .alloc-value{font-family:var(--font-mono);font-size:24px;font-weight:600;margin-bottom:4px;}
 .alloc-sub{font-size:12px;color:var(--text-muted);font-family:var(--font-mono);}
 /* v4.16.0 配置進度卡 hover 浮動視窗 */
@@ -55,7 +55,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .pnl-divider{width:1px;height:52px;background:var(--border);}
 .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
 .chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px;}
-.chart-title{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;}
+.chart-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;}
 .chart-wrap{position:relative;height:200px;}
 .progress-bar{height:4px;background:var(--bg-elevated);border-radius:2px;margin-top:10px;overflow:hidden;}
 .progress-fill{height:100%;border-radius:2px;transition:width 0.6s ease;}
@@ -65,7 +65,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .index-cell:hover{border-color:var(--border-bright);}
 .index-cell-label{display:flex;align-items:baseline;gap:6px;margin-bottom:5px;}
 .index-code{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--accent);}
-.index-cn{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);letter-spacing:0.05em;}
+.index-cn{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.05em;}
 .index-price{font-family:var(--font-mono);font-size:18px;font-weight:600;margin-bottom:2px;}
 .index-change{font-family:var(--font-mono);font-size:11px;margin-bottom:6px;}
 .index-price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
@@ -80,20 +80,20 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .index-tooltip{position:absolute;top:calc(100% + 8px);left:0;z-index:600;background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:8px;padding:14px 16px;min-width:300px;max-width:360px;box-shadow:0 12px 40px rgba(0,0,0,0.6);display:none;pointer-events:none;}
 .index-cell:hover .index-tooltip{display:block;animation:fadeIn 0.15s ease;}
 .index-cell:nth-child(3) .index-tooltip,.index-cell:nth-child(4) .index-tooltip{left:auto;right:0;}
-.tt-title{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
+.tt-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
 .tt-divider{height:1px;background:var(--border);margin:8px 0;}
 .tt-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-family:var(--font-mono);font-size:11px;}
 .tt-label{color:var(--text-muted);}
 .tt-val{font-weight:600;}
 .tt-holding-row{display:grid;grid-template-columns:58px 1fr 52px 56px;align-items:center;column-gap:6px;padding:2px 0;font-family:var(--font-mono);font-size:11px;}
-.tt-holding-row.tt-head{font-size:9px;color:var(--text-muted);letter-spacing:0.06em;padding-bottom:4px;}
+.tt-holding-row.tt-head{font-size:11px;color:var(--text-muted);letter-spacing:0.06em;padding-bottom:4px;}
 .tt-holding-row .tt-price{text-align:right;}
-.tt-w{font-size:10px;text-align:right;color:var(--text-secondary);}
-.tt-group{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);letter-spacing:0.08em;margin:6px 0 2px;}
-.tt-note{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.tt-w{font-size:11px;text-align:right;color:var(--text-secondary);}
+.tt-group{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.08em;margin:6px 0 2px;}
+.tt-note{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
 .tt-ticker{color:var(--text-secondary);font-weight:600;min-width:54px;}
 .tt-price{color:var(--text-primary);}
-.tt-pct{font-size:10px;min-width:52px;text-align:right;}
+.tt-pct{font-size:11px;min-width:52px;text-align:right;}
 /* WATCHLIST */
 .stock-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
 .stock-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity 0.2s;}
@@ -102,35 +102,35 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .stock-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
 .stock-ticker{font-family:var(--font-mono);font-size:17px;font-weight:600;}
 .stock-name{font-size:12px;color:var(--text-muted);margin-top:2px;}
-.type-badge{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;}
+.type-badge{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;}
 .badge-value{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-dim);}
 .badge-etf{background:#a78bfa20;color:var(--purple);border:1px solid #a78bfa40;}
 .badge-wave{background:var(--yellow-dim);color:var(--yellow);border:1px solid var(--yellow-dim);}
 .stock-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
 .metric-label{font-family:var(--font-mono);font-size:14px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
-.earnings-badge{font-family:var(--font-mono);font-size:9px;font-weight:600;padding:2px 7px;border-radius:3px;letter-spacing:0.06em;white-space:nowrap;}
+.earnings-badge{font-family:var(--font-mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;letter-spacing:0.06em;white-space:nowrap;}
 .earnings-urgent{background:#f8717120;color:var(--red);border:1px solid var(--red-dim);}
 .earnings-soon{background:#fbbf2420;color:var(--yellow);border:1px solid var(--yellow-dim);}
 .metric-value{font-family:var(--font-mono);font-size:14px;font-weight:500;}
 .stock-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
-.cache-info{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);}
-.analyze-btn{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-glow);border:1px solid var(--accent-dim);padding:4px 10px;border-radius:3px;cursor:pointer;transition:all 0.2s;}
+.cache-info{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);}
+.analyze-btn{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-glow);border:1px solid var(--accent-dim);padding:4px 10px;border-radius:3px;cursor:pointer;transition:all 0.2s;}
 .analyze-btn:hover{background:var(--accent-dim);}
-.val-badge{font-family:var(--font-mono);font-size:9px;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:0.06em;}
+.val-badge{font-family:var(--font-mono);font-size:11px;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:0.06em;}
 .val-deep{background:#064e3b;color:#34d399;border:1px solid #065f46;}
 .val-low{background:var(--green-dim);color:var(--green);border:1px solid var(--green-dim);}
 .val-mid{background:var(--yellow-dim);color:var(--yellow);border:1px solid var(--yellow-dim);}
 .val-warn{background:#431407;color:#fb923c;border:1px solid #7c2d12;}
 .val-high{background:var(--red-dim);color:var(--red);border:1px solid var(--red-dim);}
-.ability-badge{font-family:var(--font-mono);font-size:9px;font-weight:600;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:0.06em;}
+.ability-badge{font-family:var(--font-mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:0.06em;}
 .ability-know{background:var(--green-dim);color:var(--green);border:1px solid var(--green-dim);}
 .ability-partial{background:var(--yellow-dim);color:var(--yellow);border:1px solid var(--yellow-dim);}
 .dcf-band-wrap{margin:10px 0 6px;padding:10px 12px;background:var(--bg-base);border:1px solid var(--border);border-radius:6px;}
-.dcf-band-label{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;display:flex;justify-content:space-between;}
+.dcf-band-label{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;display:flex;justify-content:space-between;}
 .dcf-track{position:relative;height:6px;background:linear-gradient(to right,var(--green),var(--yellow),var(--red));border-radius:3px;margin-bottom:6px;}
 .dcf-marker{position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--bg-base);transform:translateX(-50%);box-shadow:0 0 6px rgba(0,0,0,0.5);}
-.dcf-prices{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9px;color:var(--text-muted);}
-.dcf-no-data{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-align:center;padding:6px 0;opacity:0.6;}
+.dcf-prices{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);}
+.dcf-no-data{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-align:center;padding:6px 0;opacity:0.6;}
 .modal-overlay{position:fixed;inset:0;z-index:200;background:#000000cc;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:24px;}
 .modal-overlay.open{display:flex;animation:fadeIn 0.2s ease;}
 .modal{background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:10px;width:100%;max-width:760px;max-height:85vh;overflow-y:auto;position:relative;}
@@ -145,10 +145,10 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-text{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.08em;}
 .analysis-section{margin-bottom:16px;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:7px;}
-.analysis-section-title{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.analysis-section-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
 .analysis-text{font-size:13px;line-height:1.7;color:var(--text-secondary);}
-.cache-badge{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);padding:2px 8px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;}
-.refresh-btn{font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--text-muted);background:none;border:1px solid var(--border);padding:3px 9px;border-radius:3px;cursor:pointer;transition:all 0.2s;}
+.cache-badge{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);padding:2px 8px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;}
+.refresh-btn{font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--text-muted);background:none;border:1px solid var(--border);padding:3px 9px;border-radius:3px;cursor:pointer;transition:all 0.2s;}
 .refresh-btn:hover{border-color:var(--accent);color:var(--accent);}
 .holding-entry{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:8px;display:grid;grid-template-columns:160px 1fr 340px 140px;gap:20px;align-items:center;cursor:pointer;transition:all 0.2s;}
 .holding-entry:hover{background:var(--bg-card-hover);border-color:var(--border-bright);}
@@ -162,27 +162,27 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .pnl-pct{font-size:13px;margin-top:2px;}
 .tech-col{display:flex;flex-direction:column;gap:5px;width:220px;flex-shrink:0;}
 .tech-row{display:flex;align-items:center;gap:6px;}
-.tech-label{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;width:72px;flex-shrink:0;}
+.tech-label{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;width:72px;flex-shrink:0;}
 .tech-track{flex:1;height:4px;border-radius:2px;background:var(--bg-elevated);position:relative;overflow:visible;}
 .tech-dot{position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--bg-card);transform:translateX(-50%);}
-.tech-val{font-family:var(--font-mono);font-size:9px;color:var(--text-secondary);min-width:52px;text-align:right;}
+.tech-val{font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);min-width:52px;text-align:right;}
 .risk-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px;}
 .risk-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px;}
-.risk-title{font-family:var(--font-mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:10px;}
+.risk-title{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:10px;}
 .risk-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;}
 .risk-item:last-child{border-bottom:none;}
 .risk-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px;}
 .risk-page-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
 .risk-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:18px;}
-.risk-panel-title{font-family:var(--font-mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:14px;}
+.risk-panel-title{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:14px;}
 .risk-panel-full{grid-column:1/-1;}
 #treemap-container{width:100%;height:280px;position:relative;}
 /* ── v4.4.0 估值週期 ── */
 .valcycle-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:16px;position:relative;}
 .valcycle-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.valcycle-title{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;}
+.valcycle-title{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;}
 .valcycle-signal{display:flex;align-items:center;gap:8px;}
-.valcycle-badge{font-family:var(--font-mono);font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;cursor:pointer;position:relative;}
+.valcycle-badge{font-family:var(--font-mono);font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;cursor:pointer;position:relative;}
 .valcycle-badge.vc-green{background:rgba(52,211,153,0.15);color:#34d399;}
 .valcycle-badge.vc-yellow{background:rgba(251,191,36,0.15);color:#fbbf24;}
 .valcycle-badge.vc-orange{background:rgba(251,146,60,0.15);color:#fb923c;}
@@ -190,20 +190,20 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .valcycle-badge.vc-gray{background:rgba(100,116,139,0.15);color:#94a3b8;}
 .vc-tooltip{display:none;position:absolute;right:0;top:calc(100% + 6px);width:300px;background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:8px;padding:14px;z-index:600;font-family:var(--font-mono);}
 .valcycle-badge:hover .vc-tooltip{display:block;}
-.vc-tt-title{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;color:var(--text-primary);}
-.vc-tt-row{display:flex;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border);font-size:10px;gap:6px;}
+.vc-tt-title{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;color:var(--text-primary);}
+.vc-tt-row{display:flex;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border);font-size:11px;gap:6px;}
 .vc-tt-row:last-child{border-bottom:none;}
-.vc-tt-sig{font-size:9px;padding:2px 6px;border-radius:3px;font-weight:600;white-space:nowrap;}
-.vc-tt-desc{color:var(--text-muted);font-size:10px;flex:1;line-height:1.4;}
-.vc-blind-box{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);border-radius:6px;padding:8px 10px;margin-top:10px;font-size:10px;color:var(--text-secondary);line-height:1.5;}
+.vc-tt-sig{font-size:11px;padding:2px 6px;border-radius:3px;font-weight:600;white-space:nowrap;}
+.vc-tt-desc{color:var(--text-muted);font-size:11px;flex:1;line-height:1.4;}
+.vc-blind-box{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);border-radius:6px;padding:8px 10px;margin-top:10px;font-size:11px;color:var(--text-secondary);line-height:1.5;}
 .valcycle-charts{display:grid;grid-template-columns:1fr;gap:12px;}
 .vc-chart-area{position:relative;width:100%;height:200px;}
-.vc-sub-label{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.vc-sub-label{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
 .vc-legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}
-.vc-loading{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);text-align:center;padding:20px;}
+.vc-loading{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-align:center;padding:20px;}
 /* v4.4.7 時間範圍按鈕 */
 .vc-range-btns{display:flex;gap:4px;}
-.vc-range-btn{font-family:var(--font-mono);font-size:9px;padding:2px 8px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.15s;}
+.vc-range-btn{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.15s;}
 .vc-range-btn.active{background:var(--border-bright);color:var(--text-primary);border-color:var(--border-bright);}
 .vc-range-btn:hover:not(.active){color:var(--text-primary);}
 .treemap-cell{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid #0d1117;border-radius:4px;cursor:pointer;transition:opacity 0.2s,border-color 0.15s;overflow:hidden;}
@@ -211,18 +211,18 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .treemap-cell.active{border-color:#fff4;opacity:1;}
 /* Treemap 浮動 tooltip */
 .treemap-tooltip{position:absolute;z-index:500;background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:8px;padding:14px 16px;min-width:220px;max-width:280px;box-shadow:0 12px 40px rgba(0,0,0,0.7);pointer-events:none;animation:fadeIn 0.15s ease;}
-.treemap-tt-title{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.treemap-tt-title{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
 .treemap-tt-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px;}
 .treemap-tt-row:last-child{border-bottom:none;}
 .treemap-tt-ticker{color:var(--text-secondary);font-weight:600;min-width:52px;}
 .treemap-tt-pnl{font-size:11px;min-width:52px;text-align:right;}
-.treemap-tt-wt{color:var(--text-muted);font-size:10px;min-width:40px;text-align:right;}
+.treemap-tt-wt{color:var(--text-muted);font-size:11px;min-width:40px;text-align:right;}
 .risk-ai-btn{display:flex;align-items:center;gap:8px;padding:8px 18px;background:var(--accent-glow);border:1px solid var(--accent-dim);border-radius:6px;color:var(--accent);font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.08em;cursor:pointer;transition:all 0.2s;}
 .risk-ai-btn:hover:not(:disabled){background:var(--accent);color:#0d1117;}
 .risk-ai-btn:disabled{opacity:0.4;cursor:not-allowed;}
 .risk-cd-bar{height:3px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden;}
 .risk-cd-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 1s linear;}
-.risk-ai-status{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:6px;min-height:16px;}
+.risk-ai-status{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:6px;min-height:16px;}
 .macro-cell{transition:border-color 0.2s;}
 .macro-cell:hover{border-color:var(--border-bright)!important;}
 .macro-tooltip{position:absolute;top:calc(100% + 8px);left:0;z-index:600;background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:8px;padding:14px 16px;min-width:260px;max-width:320px;box-shadow:0 12px 40px rgba(0,0,0,0.6);display:none;pointer-events:none;}
@@ -234,7 +234,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .signal-title{font-size:14px;font-weight:600;}
 .signal-line{font-size:11px;color:var(--text-muted);line-height:1.7;}
 .signal-actions{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;}
-.signal-note{font-size:9px;color:var(--text-muted);}
+.signal-note{font-size:11px;color:var(--text-muted);}
 .signal-ai{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;line-height:1.8;color:var(--text-secondary);}
 .sync-banner{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:7px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);}
 .sync-banner.synced{border-color:var(--green-dim);color:var(--green);}
@@ -244,7 +244,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .empty-title{font-family:var(--font-mono);font-size:13px;margin-bottom:8px;}
 .empty-sub{font-size:12px;line-height:1.8;}
 .thesis-box{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:14px;}
-.thesis-label{font-family:var(--font-mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:8px;}
+.thesis-label{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:8px;}
 .thesis-input{width:100%;background:var(--bg-base);border:1px solid var(--border);border-radius:5px;padding:10px 12px;color:var(--text-primary);font-family:var(--font-sans);font-size:13px;line-height:1.6;resize:vertical;min-height:72px;transition:border-color 0.2s;}
 .thesis-input:focus{outline:none;border-color:var(--accent);}
 .thesis-input::placeholder{color:var(--text-muted);}
@@ -252,9 +252,9 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .settings-title{font-family:var(--font-mono);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:20px;}
 .settings-section{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);}
 .settings-section:last-of-type{border-bottom:none;}
-.settings-section-title{font-family:var(--font-mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:12px;}
+.settings-section-title{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:12px;}
 .settings-field{margin-bottom:12px;}
-.settings-label{font-family:var(--font-mono);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:5px;display:block;}
+.settings-label{font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:5px;display:block;}
 .settings-input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:5px;padding:9px 12px;color:var(--text-primary);font-family:var(--font-mono);font-size:12px;transition:border-color 0.2s;}
 .settings-input:focus{outline:none;border-color:var(--accent);}
 .settings-note{font-size:11px;color:var(--text-muted);line-height:1.6;padding:10px 12px;background:var(--bg-card);border-radius:5px;border-left:2px solid var(--accent-dim);margin-bottom:12px;}
@@ -263,13 +263,13 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .btn-google{width:100%;padding:10px;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-primary);background:var(--bg-elevated);border:1px solid var(--border-bright);border-radius:5px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;}
 .btn-google:hover{border-color:var(--accent);color:var(--accent);}
 .btn-google.connected{border-color:var(--green);color:var(--green);}
-.btn-cancel{width:100%;padding:8px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;cursor:pointer;margin-top:4px;}
+.btn-cancel{width:100%;padding:8px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;cursor:pointer;margin-top:4px;}
 ::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg-base);}::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:3px;}
 .text-green{color:var(--green)}.text-red{color:var(--red)}.text-yellow{color:var(--yellow)}.text-accent{color:var(--accent)}.text-purple{color:var(--purple)}
 /* 健診頁 */
 .health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
 .health-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px;}
-.health-card-title{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;}
+.health-card-title{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;}
 .health-signal{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
 .signal-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
 .signal-dot.green{background:var(--green);box-shadow:0 0 6px var(--green);}
@@ -283,14 +283,14 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .action-log-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
 .action-log-content{flex:1;}
 .action-log-text{font-size:12px;color:var(--text-secondary);line-height:1.6;}
-.action-log-meta{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;}
-.action-status-btn{font-family:var(--font-mono);font-size:9px;padding:2px 8px;border-radius:3px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--text-muted);transition:all 0.2s;}
+.action-log-meta{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;}
+.action-status-btn{font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:3px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--text-muted);transition:all 0.2s;}
 .action-status-btn:hover{border-color:var(--accent);color:var(--accent);}
 @media(max-width:640px){
   nav{height:auto;padding:8px 12px;flex-wrap:wrap;gap:6px;}
   .nav-brand{font-size:12px;margin-right:0;width:100%;}
-  .nav-tabs{flex:1;}.nav-tab{padding:5px 10px;font-size:10px;}
-  .nav-right{gap:6px;}.status-pill{display:none;}.btn-nav{padding:5px 10px;font-size:10px;}
+  .nav-tabs{flex:1;}.nav-tab{padding:5px 10px;font-size:11px;}
+  .nav-right{gap:6px;}.status-pill{display:none;}.btn-nav{padding:5px 10px;font-size:11px;}
   main{padding:12px;}
   .index-bar{grid-template-columns:1fr 1fr!important;gap:8px;}
   .index-tooltip{display:none!important;}
@@ -305,6 +305,8 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   .charts-row{grid-template-columns:1fr!important;}
   .chart-wrap{height:180px;}
   .health-grid{grid-template-columns:1fr 1fr!important;}
+  nav{overflow-x:auto;}
+  .nav-tab{padding:6px 8px;letter-spacing:0;flex-shrink:0;}
   .risk-grid{grid-template-columns:1fr!important;gap:8px;}
   .holding-entry{grid-template-columns:1fr auto;gap:10px;padding:12px;}
   .holding-entry .tech-col{display:none;}
@@ -318,24 +320,24 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 /* ── Nasdaq/Gold 比值週期圖 v3.9.0 ── */
 .ng-section{margin-bottom:20px;}
 .ng-chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:16px;position:relative;}
-.ng-overlay-btn{padding:3px 10px;border-radius:2px;font-family:var(--font-mono);font-size:10px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--text-muted);transition:all 0.2s;letter-spacing:0.05em;}
+.ng-overlay-btn{padding:3px 10px;border-radius:2px;font-family:var(--font-mono);font-size:11px;cursor:pointer;border:1px solid var(--border);background:none;color:var(--text-muted);transition:all 0.2s;letter-spacing:0.05em;}
 .ng-overlay-btn.active{border-color:var(--accent);color:var(--accent);background:var(--accent-glow);}
 .ng-chart-wrap{position:relative;width:100%;user-select:none;}
 .ng-tooltip-card{background:var(--bg-surface);border:1px solid var(--border-bright);border-radius:6px;padding:10px 14px;margin-top:10px;display:none;}
 .ng-tooltip-card.visible{display:block;}
 .ng-tooltip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
 .ng-stat-val{font-family:var(--font-mono);font-size:15px;font-weight:600;}
-.ng-stat-lbl{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:2px;}
+.ng-stat-lbl{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:2px;}
 .ng-zone-legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
 .ng-zone-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
-.ng-zone-item{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;color:var(--text-muted);}
+.ng-zone-item{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);}
 .ng-key-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
 .ng-key-stat{background:var(--bg-base);border:1px solid var(--border);border-radius:6px;padding:8px 12px;text-align:center;}
 </style>
 </head>
 <body>
 <nav>
-  <div class="nav-brand">PORTFOLIO_OS <span id="nav-version" style="font-size:9px;opacity:0.5;margin-left:4px"></span></div>
+  <div class="nav-brand">PORTFOLIO_OS <span id="nav-version" style="font-size:11px;opacity:0.5;margin-left:4px"></span></div>
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="showPage('watchlist',this)">觀察清單</button>
     <button class="nav-tab" id="tab-holdings" onclick="showPage('holdings',this)" style="display:none">持股管理</button>
@@ -353,6 +355,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 <main>
 <!-- WATCHLIST PAGE -->
 <div class="page active" id="page-watchlist">
+  <div id="next-step" style="display:none;margin-bottom:20px"></div>
   <!-- ── v3.8.0 市場溫度計：VIX / SPX / NDX / SOX ── -->
   <div class="section-header"><span class="section-label">市場溫度計</span><div class="section-line"></div></div>
   <div class="index-bar">
@@ -367,7 +370,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       <div class="index-52w-track"><div class="index-52w-fill"></div><div class="index-52w-dot" id="spx-dot" style="left:50%;background:var(--yellow)"></div></div>
       <div class="index-tooltip">
         <div class="tt-title">S&amp;P 500 相關持倉</div>
-        <div id="spx-holdings-list"><div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">同步持股後顯示</div></div>
+        <div id="spx-holdings-list"><div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">同步持股後顯示</div></div>
         <div class="tt-divider"></div>
         <div class="tt-row"><span class="tt-label">SPX 曝險</span><span class="tt-val" id="spx-exposure-amt">—</span></div>
         <div class="tt-row"><span class="tt-label">佔組合比重</span><span class="tt-val" id="spx-exposure-pct">—</span></div>
@@ -385,7 +388,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       <div class="index-52w-track"><div class="index-52w-fill"></div><div class="index-52w-dot" id="ndx-dot" style="left:50%;background:var(--yellow)"></div></div>
       <div class="index-tooltip">
         <div class="tt-title">NASDAQ-100 相關持倉</div>
-        <div id="ndx-holdings-list"><div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">同步持股後顯示</div></div>
+        <div id="ndx-holdings-list"><div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">同步持股後顯示</div></div>
         <div class="tt-divider"></div>
         <div class="tt-row"><span class="tt-label">NDX 曝險</span><span class="tt-val" id="ndx-exposure-amt">—</span></div>
         <div class="tt-row"><span class="tt-label">佔組合比重</span><span class="tt-val" id="ndx-exposure-pct">—</span></div>
@@ -403,7 +406,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       <div class="index-52w-track"><div class="index-52w-fill"></div><div class="index-52w-dot" id="sox-dot" style="left:50%;background:var(--yellow)"></div></div>
       <div class="index-tooltip">
         <div class="tt-title">半導體相關持倉</div>
-        <div id="sox-holdings-list"><div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">同步持股後顯示</div></div>
+        <div id="sox-holdings-list"><div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">同步持股後顯示</div></div>
         <div class="tt-divider"></div>
         <div class="tt-row"><span class="tt-label">直接曝險（成分股＋ETF）</span><span class="tt-val" id="sox-direct-pct">—</span></div>
         <div class="tt-row"><span class="tt-label">含相關曝險</span><span class="tt-val" id="sox-exposure-amt">—</span></div>
@@ -417,12 +420,12 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   <div class="index-bar" id="sentiment-bar" style="margin-bottom:10px;">
       <!-- VIX -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;position:relative;cursor:default;" class="macro-cell">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">VIX 恐慌指數</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">VIX 恐慌指數</div>
         <div style="display:flex;align-items:baseline;gap:8px;">
           <div style="font-family:var(--font-mono);font-size:20px;font-weight:600;" id="fred-vix">—</div>
           <div style="font-family:var(--font-mono);font-size:11px;font-weight:600;" id="vix-chg">—</div>
         </div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;">^VIX</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">^VIX</div>
         <div class="macro-tooltip">
           <div class="tt-title">VIX 恐慌指數</div>
           <div class="tt-row"><span class="tt-label">意義</span><span class="tt-val">市場隱含波動率（30天）</span></div>
@@ -444,19 +447,19 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
           <div class="tt-row"><span class="tt-label">正報酬勝率</span><span class="tt-val" style="color:var(--green)">100%（1988年以來每次）</span></div>
           <div class="tt-row"><span class="tt-label">2020疫情VIX89→建倉</span><span class="tt-val" style="color:var(--green)">1年後 +42.96%</span></div>
           <div class="tt-divider"></div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);line-height:1.6;">VIX 30+ 且基本面未變 → 你的子彈就是為此刻準備的</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);line-height:1.6;">VIX 30+ 且基本面未變 → 你的子彈就是為此刻準備的</div>
         </div>
       </div>
 
       <!-- VXN -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;position:relative;cursor:default;" class="macro-cell">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">VXN 納指恐慌指數</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">VXN 納指恐慌指數</div>
         <div style="display:flex;align-items:baseline;gap:8px;">
           <div style="font-family:var(--font-mono);font-size:20px;font-weight:600;" id="fred-vxn">—</div>
           <div style="font-family:var(--font-mono);font-size:11px;" id="vxn-badge">—</div>
           <div style="font-family:var(--font-mono);font-size:11px;font-weight:600;" id="vxn-chg">—</div>
         </div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;" id="vxn-ratio">^VXN · VXN/VIX —</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;" id="vxn-ratio">^VXN · VXN/VIX —</div>
         <div class="macro-tooltip">
           <div class="tt-title">VXN 納斯達克100波動率</div>
           <div class="tt-row"><span class="tt-label">意義</span><span class="tt-val">NDX 隱含波動率（30天）</span></div>
@@ -476,18 +479,18 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
           <div class="tt-row"><span class="tt-label">中位數 / 平均</span><span class="tt-val">21.2 / 24.6</span></div>
           <div class="tt-row"><span class="tt-label">75 / 90 百分位</span><span class="tt-val">28.1 / 40.4</span></div>
           <div class="tt-divider"></div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent);line-height:1.6;">VXN 僅作警示，無獨立回測；進場仍依 VIX 策略過濾器（Fed 升息？信用利差擴大？）</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent);line-height:1.6;">VXN 僅作警示，無獨立回測；進場仍依 VIX 策略過濾器（Fed 升息？信用利差擴大？）</div>
         </div>
       </div>
 
       <!-- AAII 散戶情緒 -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;position:relative;cursor:default;" class="macro-cell">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">AAII 散戶情緒</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">AAII 散戶情緒</div>
         <div style="display:flex;align-items:baseline;gap:8px;">
           <div style="font-family:var(--font-mono);font-size:20px;font-weight:600;" id="aaii-bearish">—</div>
           <div style="font-family:var(--font-mono);font-size:11px;" id="aaii-sigma-badge">—</div>
         </div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;">Bearish% · 週更</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">Bearish% · 週更</div>
         <div class="macro-tooltip" style="left:auto;right:0;">
           <div class="tt-title">AAII 散戶情緒 · 逆向指標</div>
           <div class="tt-row"><span class="tt-label">當週 Bearish%</span><span class="tt-val" id="aaii-tt-bearish">—</span></div>
@@ -502,7 +505,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
           <div class="tt-row"><span class="tt-label">Bearish &gt; +2σ（&gt;51%）</span><span class="tt-val" style="color:var(--green)">極端恐慌，共振加碼區</span></div>
           <div class="tt-row"><span class="tt-label">Bullish &gt; +1σ + VIX &lt; 15</span><span class="tt-val" style="color:var(--red)">過熱警戒，暫緩加碼</span></div>
           <div class="tt-divider"></div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">每週四更新 · GAS Weekly_Snapshot 自動寫入設定!B15</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">每週四更新 · GAS Weekly_Snapshot 自動寫入設定!B15</div>
         </div>
       </div>
   </div>
@@ -525,8 +528,8 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   </div>
   <div class="section-header"><span class="section-label">觀察清單</span><div class="section-line"></div></div>
   <div id="watchlist-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start">
-    <div><div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:8px;text-transform:uppercase">個股</div><div id="watchlist-grid-value" style="display:flex;flex-direction:column;gap:12px"></div></div>
-    <div><div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:8px;text-transform:uppercase">ETF &amp; 波段</div><div id="watchlist-grid-etf" style="display:flex;flex-direction:column;gap:12px"></div></div>
+    <div><div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:8px;text-transform:uppercase">個股</div><div id="watchlist-grid-value" style="display:flex;flex-direction:column;gap:12px"></div></div>
+    <div><div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:8px;text-transform:uppercase">ETF &amp; 波段</div><div id="watchlist-grid-etf" style="display:flex;flex-direction:column;gap:12px"></div></div>
   </div>
 </div>
 <!-- HOLDINGS PAGE -->
@@ -572,7 +575,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
     <div class="section-header"><span class="section-label">核心／衛星配置</span><div class="section-line"></div></div>
     <div id="coresat-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px"></div>
   </div>
-  <div class="section-header"><span class="section-label">持股列表</span><div class="section-line"></div><button class="btn-nav" style="font-size:9px;white-space:nowrap" onclick="syncSheets()">↻ 同步試算表</button></div>
+  <div class="section-header"><span class="section-label">持股列表</span><div class="section-line"></div><button class="btn-nav" style="font-size:11px;white-space:nowrap" onclick="syncSheets()">↻ 同步試算表</button></div>
   <div id="holdings-list"></div>
 </div>
 <!-- 配置健診 PAGE -->
@@ -582,7 +585,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
     <div class="health-card"><div class="health-card-title">集中度</div><div class="health-signal"><div class="signal-dot" id="sig-conc"></div><div class="signal-value" id="val-conc">—</div></div><div class="signal-desc" id="desc-conc">前3大持股佔比</div></div>
     <div class="health-card"><div class="health-card-title">地區分布</div><div class="health-signal"><div class="signal-dot" id="sig-region"></div><div class="signal-value" id="val-region">—</div></div><div class="signal-desc" id="desc-region">US / TW 比例</div></div>
     <div class="health-card" style="position:relative;cursor:default;" id="card-valhealth">
-      <div class="health-card-title">估值健康 <span style="font-size:8px;opacity:0.5;margin-left:4px">hover 說明</span></div>
+      <div class="health-card-title">估值健康 <span style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
       <div class="health-signal"><div class="signal-dot" id="sig-usd"></div><div class="signal-value" id="val-usd">—</div></div>
       <div class="signal-desc" id="desc-usd">高估 / 低估持股數</div>
       <div class="health-tooltip" id="tt-valhealth">
@@ -591,12 +594,12 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
         <div class="tt-row"><span class="tt-label">🟡 注意</span><span class="tt-val" style="color:var(--yellow)">高估 1–2 支</span></div>
         <div class="tt-row"><span class="tt-label">🔴 警示</span><span class="tt-val" style="color:var(--red)">高估 3 支以上</span></div>
         <div class="tt-divider"></div>
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">高估：valTier = high / warn（現價超合理價）<br>低估：valTier = deep / low（折扣 ≥ 20%；深度 ≥ 30%）<br>僅計算有 DCF 分頁的個股</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">高估：valTier = high / warn（現價超合理價）<br>低估：valTier = deep / low（折扣 ≥ 20%；深度 ≥ 30%）<br>僅計算有 DCF 分頁的個股</div>
       </div>
     </div>
     <div class="health-card"><div class="health-card-title">槓桿風險</div><div class="health-signal"><div class="signal-dot" id="sig-lev"></div><div class="signal-value" id="val-lev">—</div></div><div class="signal-desc" id="desc-lev">槓桿／反向 ETF 曝險</div></div>
     <div class="health-card" style="position:relative;cursor:default;" id="card-mos">
-      <div class="health-card-title">安全邊際 <span style="font-size:8px;opacity:0.5;margin-left:4px">hover 說明</span></div>
+      <div class="health-card-title">安全邊際 <span style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
       <div class="health-signal"><div class="signal-dot" id="sig-cash"></div><div class="signal-value" id="val-cash">—</div></div>
       <div class="signal-desc" id="desc-cash">MOS 不足持股數</div>
       <div class="health-tooltip" id="tt-mos">
@@ -605,11 +608,11 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
         <div class="tt-row"><span class="tt-label">🟡 不足</span><span class="tt-val" style="color:var(--yellow)">有持股 0% ≤ MOS &lt; 20%</span></div>
         <div class="tt-row"><span class="tt-label">🟠 高估區</span><span class="tt-val" style="color:var(--yellow)">有持股 MOS &lt; 0%，暫停加碼</span></div>
         <div class="tt-divider"></div>
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">MOS = (合理價 - 現價) / 合理價<br>正數 = 現價低於合理價（有空間）<br>負數 = 現價高於合理價（高估區，暫停加碼）<br>僅計算有 DCF 分頁的個股</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">MOS = (合理價 - 現價) / 合理價<br>正數 = 現價低於合理價（有空間）<br>負數 = 現價高於合理價（高估區，暫停加碼）<br>僅計算有 DCF 分頁的個股</div>
       </div>
     </div>
     <div class="health-card" style="position:relative;cursor:default;" id="card-alloc">
-      <div class="health-card-title">核心／衛星 <span style="font-size:8px;opacity:0.5;margin-left:4px">hover 說明</span></div>
+      <div class="health-card-title">核心／衛星 <span style="font-size:11px;opacity:0.5;margin-left:4px">hover 說明</span></div>
       <div class="health-signal"><div class="signal-dot" id="sig-etf"></div><div class="signal-value" id="val-etf">—</div></div>
       <div class="signal-desc" id="desc-etf">衛星比重 / 核心偏離</div>
       <div class="health-tooltip" id="tt-alloc">
@@ -618,7 +621,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
         <div class="tt-row"><span class="tt-label">🟡 偏離</span><span class="tt-val" style="color:var(--yellow)">核心任一檔偏離 &gt; 5pp</span></div>
         <div class="tt-row"><span class="tt-label">🔴 超標</span><span class="tt-val" style="color:var(--red)">衛星 &gt; 上限</span></div>
         <div class="tt-divider"></div>
-        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">比例以市值計，不含現金<br>核心＝Sheets「核心配置」A 欄，其餘持股皆為衛星<br>上限讀 核心配置!F2</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">比例以市值計，不含現金<br>核心＝Sheets「核心配置」A 欄，其餘持股皆為衛星<br>上限讀 核心配置!F2</div>
       </div>
     </div>
   </div>
@@ -637,14 +640,14 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   </div>
   <!-- 宏觀環境指標欄 -->
   <div id="macro-bar" style="display:none;margin-bottom:16px;">
-    <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">利率與通膨指標 · Yahoo Finance / 達拉斯聯儲</div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">利率與通膨指標 · Yahoo Finance / 達拉斯聯儲</div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
 
       <!-- 短期利率 -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;position:relative;cursor:default;" class="macro-cell">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">短期利率</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">短期利率</div>
         <div style="font-family:var(--font-mono);font-size:20px;font-weight:600;" id="fred-fedfunds">—</div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;">^IRX 13週國庫券</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">^IRX 13週國庫券</div>
         <div class="macro-tooltip">
           <div class="tt-title">短期利率 · ^IRX</div>
           <div class="tt-row"><span class="tt-label">代理指標</span><span class="tt-val">13週美國國庫券殖利率</span></div>
@@ -655,15 +658,15 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
           <div class="tt-row"><span class="tt-label">2–4%（正常）</span><span class="tt-val" style="color:var(--yellow)">中性影響</span></div>
           <div class="tt-row"><span class="tt-label">&lt; 2%（偏低）</span><span class="tt-val" style="color:var(--green)">估值空間打開</span></div>
           <div class="tt-divider"></div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">利率高 → DCF 折現率升 → MSFT / GOOG / PLTR 等高 PE 股本益比承壓</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">利率高 → DCF 折現率升 → MSFT / GOOG / PLTR 等高 PE 股本益比承壓</div>
         </div>
       </div>
 
       <!-- 10年期公債 -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;position:relative;cursor:default;" class="macro-cell">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">10年期公債</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">10年期公債</div>
         <div style="font-family:var(--font-mono);font-size:20px;font-weight:600;" id="fred-dgs10">—</div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;">^TNX</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">^TNX</div>
         <div class="macro-tooltip">
           <div class="tt-title">10年期公債殖利率 · ^TNX</div>
           <div class="tt-row"><span class="tt-label">角色</span><span class="tt-val">長期資金成本基準</span></div>
@@ -674,15 +677,15 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
           <div class="tt-row"><span class="tt-label">3–5%（正常）</span><span class="tt-val" style="color:var(--yellow)">結構性壓力存在</span></div>
           <div class="tt-row"><span class="tt-label">&lt; 3%（低）</span><span class="tt-val" style="color:var(--green)">成長股估值空間大</span></div>
           <div class="tt-divider"></div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">TNX 每升 1% → 成長股理論估值縮水 15–25%（視久期而定）</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">TNX 每升 1% → 成長股理論估值縮水 15–25%（視久期而定）</div>
         </div>
       </div>
 
       <!-- 殖利率曲線 -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;position:relative;cursor:default;" class="macro-cell">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">殖利率曲線</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">殖利率曲線</div>
         <div style="font-family:var(--font-mono);font-size:20px;font-weight:600;" id="fred-t10y2y">—</div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;">TNX - FVX（倒掛預警）</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">TNX - FVX（倒掛預警）</div>
         <div class="macro-tooltip" style="left:auto;right:0;">
           <div class="tt-title">殖利率曲線 · TNX − FVX</div>
           <div class="tt-row"><span class="tt-label">計算方式</span><span class="tt-val">10年 − 5年期公債</span></div>
@@ -703,12 +706,12 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 
       <!-- Trimmed Mean PCE -->
       <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;position:relative;cursor:default;" class="macro-cell">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Trimmed Mean PCE</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Trimmed Mean PCE</div>
         <div style="display:flex;align-items:baseline;gap:8px;">
           <div style="font-family:var(--font-mono);font-size:20px;font-weight:600;" id="pce-trimmed">—</div>
           <div style="font-family:var(--font-mono);font-size:11px;" id="pce-trimmed-badge">—</div>
         </div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:4px;">達拉斯聯儲 · 月更</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">達拉斯聯儲 · 月更</div>
         <div class="macro-tooltip" style="left:auto;right:0;">
           <div class="tt-title">Trimmed Mean PCE · 修剪均值通膨</div>
           <div class="tt-row"><span class="tt-label">發布機構</span><span class="tt-val">達拉斯聯儲 (Dallas Fed)</span></div>
@@ -731,14 +734,14 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
           <div class="tt-row"><span class="tt-label">2022/09 歷史峰值</span><span class="tt-val" style="color:var(--red)">4.7%（Fed 暴力升息）</span></div>
           <div class="tt-row"><span class="tt-label">2026/04 現況</span><span class="tt-val" id="pce-tt-current" style="color:var(--green)">—</span></div>
           <div class="tt-divider"></div>
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">FRED: PCETRIM12M159SFRBDAL · 月更，延遲約 3 週</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">FRED: PCETRIM12M159SFRBDAL · 月更，延遲約 3 週</div>
         </div>
       </div>
     </div>
   </div>
   <!-- ── v3.9.0 Nasdaq / Gold 比值週期圖 ── -->
   <div class="ng-section" id="ng-ratio-section">
-    <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Nasdaq / Gold 比值 · 1995–2026 宏觀週期</div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Nasdaq / Gold 比值 · 1995–2026 宏觀週期</div>
     <div class="ng-chart-card">
       <!-- 區間圖例 + 疊加指標按鈕 -->
       <div class="ng-zone-legend">
@@ -765,8 +768,8 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       <!-- Tooltip -->
       <div class="ng-tooltip-card" id="ng-tooltip">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)" id="ng-tt-date">—</span>
-          <span style="font-family:var(--font-mono);font-size:10px;padding:2px 8px;border-radius:3px;" id="ng-tt-zone">—</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)" id="ng-tt-date">—</span>
+          <span style="font-family:var(--font-mono);font-size:11px;padding:2px 8px;border-radius:3px;" id="ng-tt-zone">—</span>
         </div>
         <div class="ng-tooltip-grid">
           <div><div class="ng-stat-val" id="ng-tt-ratio" style="color:#c9a84c">—</div><div class="ng-stat-lbl">Nasdaq/Gold</div></div>
@@ -778,22 +781,22 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       <!-- 關鍵數值 -->
       <div class="ng-key-stats" id="ng-key-stats">
         <div class="ng-key-stat">
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-bottom:4px">2000年高點</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:4px">2000年高點</div>
           <div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:#c9a84c">15.2</div>
         </div>
         <div class="ng-key-stat">
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-bottom:4px" id="ng-current-label">即時載入中...</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:4px" id="ng-current-label">即時載入中...</div>
           <div style="font-family:var(--font-mono);font-size:18px;font-weight:700;" id="ng-current-val">—</div>
-          <div style="font-family:var(--font-mono);font-size:10px;margin-top:2px;" id="ng-current-zone">—</div>
+          <div style="font-family:var(--font-mono);font-size:11px;margin-top:2px;" id="ng-current-zone">—</div>
         </div>
         <div class="ng-key-stat">
-          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-bottom:4px">2011年低點</div>
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:4px">2011年低點</div>
           <div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:#00e676">1.6</div>
         </div>
       </div>
       <!-- 位置橫條 -->
       <div style="margin-top:8px;">
-        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-bottom:3px;"><span>極低 0</span><span>中性</span><span>危險 16</span></div>
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:3px;"><span>極低 0</span><span>中性</span><span>危險 16</span></div>
         <div style="height:5px;background:var(--bg-elevated);border-radius:3px;position:relative;overflow:hidden;">
           <div style="position:absolute;left:0;top:0;width:12.5%;height:100%;background:#00b0ff;opacity:0.5"></div>
           <div style="position:absolute;left:12.5%;top:0;width:12.5%;height:100%;background:#00e676;opacity:0.5"></div>
@@ -802,7 +805,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
           <div style="position:absolute;left:62.5%;top:0;width:37.5%;height:100%;background:#ff1744;opacity:0.5"></div>
           <div style="position:absolute;top:-1px;width:3px;height:calc(100% + 2px);background:#fff;border-radius:2px;transform:translateX(-50%);" id="ng-pos-indicator"></div>
         </div>
-        <div style="font-family:var(--font-mono);font-size:8px;text-align:center;margin-top:3px;" id="ng-pos-label">▲ 當前 4.8</div>
+        <div style="font-family:var(--font-mono);font-size:11px;text-align:center;margin-top:3px;" id="ng-pos-label">▲ 當前 4.8</div>
       </div>
     </div>
   </div>
@@ -819,7 +822,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
             <button class="vc-range-btn" onclick="setVcRange(5,this)">5Y</button>
           </div>
           <div class="valcycle-signal">
-          <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);" id="vc-buffett-val">載入中…</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="vc-buffett-val">載入中…</span>
           <div class="valcycle-badge vc-gray" id="vc-buffett-badge">—
             <div class="vc-tooltip" id="vc-buffett-tip">
               <div class="vc-tt-title">組合訊號建議邏輯</div>
@@ -845,14 +848,14 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
       <div class="valcycle-header">
         <div class="valcycle-title">OECD CLI 景氣領先指標 · 美國（實線）+ 全球（虛線）</div>
         <div class="valcycle-signal">
-          <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);" id="vc-cli-val">載入中…</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);" id="vc-cli-val">載入中…</span>
           <span class="valcycle-badge vc-gray" id="vc-cli-badge">—</span>
         </div>
       </div>
       <div class="vc-sub-label">
         <span class="vc-legend-dot" style="background:#a78bfa;"></span>美國CLI（實線）
         <span class="vc-legend-dot" style="background:#fb923c;border:1px dashed #fb923c;"></span>全球CLI（虛線）
-        <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);">基準線100 = 榮枯分界，領先景氣約6個月</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">基準線100 = 榮枯分界，領先景氣約6個月</span>
       </div>
       <div class="vc-chart-area"><canvas id="vc-cli-chart" role="img" aria-label="OECD CLI美國與全球雙線圖">OECD CLI歷史數據</canvas></div>
       <div id="vc-loading" class="vc-loading" style="display:none;">正在從 FRED 載入數據…</div>
@@ -873,9 +876,9 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .mc-sl label{font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);min-width:150px;}
 .mc-sl input[type=range]{flex:1;accent-color:var(--accent);min-width:0;}
 .mc-sl .mc-val{font-family:var(--font-mono);font-size:12px;font-weight:600;min-width:86px;text-align:right;color:var(--text-primary);white-space:nowrap;}
-.mc-sl .mc-tip{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);min-width:150px;text-align:right;white-space:nowrap;}
+.mc-sl .mc-tip{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);min-width:150px;text-align:right;white-space:nowrap;}
 @media(max-width:700px){.mc-sl{flex-wrap:wrap}.mc-sl label{min-width:100%}.mc-sl .mc-tip{display:none}}
-.mc-sec{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:0.15em;color:var(--text-muted);margin:1.75rem 0 0.75rem;display:flex;align-items:center;gap:12px;}
+.mc-sec{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:0.15em;color:var(--text-muted);margin:1.75rem 0 0.75rem;display:flex;align-items:center;gap:12px;}
 .mc-sec::after{content:'';flex:1;height:1px;background:var(--border);}
 .mc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
 .mc-btns button,.mc-apply{font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:6px 12px;cursor:pointer;}
@@ -894,22 +897,22 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 .mc-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1rem 0;}
 @media(max-width:700px){.mc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mc-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
-.mc-card .mc-mlabel{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-bottom:6px;letter-spacing:0.08em;}
+.mc-card .mc-mlabel{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:6px;letter-spacing:0.08em;}
 .mc-card .mc-mval{font-family:var(--font-mono);font-size:22px;font-weight:600;color:var(--text-primary);white-space:nowrap;}
-.mc-card .mc-msub{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:3px;}
-.mc-chart-title{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:0.1em;margin:1.25rem 0 0.5rem;}
+.mc-card .mc-msub{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:3px;}
+.mc-chart-title{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:0.1em;margin:1.25rem 0 0.5rem;}
 .mc-legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:8px;}
-.mc-legend span{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;color:var(--text-muted);}
+.mc-legend span{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);}
 .mc-legend i{width:18px;height:2px;display:inline-block;border-radius:1px;}
 .mc-chart-wrap{position:relative;width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:14px;}
 .mc-scroll{overflow-x:auto;}
 .mc-tbl{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:11px;}
 .mc-tbl th,.mc-tbl td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;color:var(--text-secondary);}
-.mc-tbl th{color:var(--text-muted);font-weight:500;font-size:10px;}
+.mc-tbl th{color:var(--text-muted);font-weight:500;font-size:11px;}
 .mc-tbl th:first-child,.mc-tbl td:first-child{text-align:left;}
 .mc-tbl tr.me td{color:var(--accent);font-weight:600;}
 .mc-tbl small{color:var(--text-muted);font-weight:400;}
-.mc-note{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.7;margin-top:8px;}
+.mc-note{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.7;margin-top:8px;}
 </style>
 
 <div class="mc-sec">核心配置（拉霸 · 回測與模擬共用）</div>
@@ -947,6 +950,12 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
 <div class="mc-sl"><label>模擬次數</label><input type="range" id="mc-simN" min="1000" max="20000" step="1000" value="5000"><span class="mc-val" id="mc-simNV">5,000</span><span class="mc-tip"></span></div>
 <label class="mc-chk"><input type="checkbox" id="mc-glideSmh" checked>45 歲起 SMH 每年降 2 個百分點，轉入 VTI</label>
 <label class="mc-chk"><input type="checkbox" id="mc-glideSat" checked>衛星下滑：45 歲起最多 15%，退休後最多 10%</label>
+<div class="mc-sec">退休收入與大額支出</div>
+<div class="mc-row"><label>勞保月領（元）<input type="number" id="mc-pLabor" min="0" step="1000" value="0"></label><label>勞退月領（元）<input type="number" id="mc-pPension" min="0" step="1000" value="0"></label><label>開始請領年齡 <input type="number" id="mc-pClaim" min="55" max="75" value="65"></label></div>
+<div class="mc-row"><label style="flex:1">大額支出（每行「年齡,金額萬」）<br><textarea id="mc-pLumps" rows="3" style="width:100%;max-width:320px" placeholder="40,200"></textarea></label></div>
+<label class="mc-chk"><input type="checkbox" id="mc-tax" checked>扣美股股息預扣稅 30%（殖利率為估計值）</label>
+<div style="margin:6px 0 12px"><button class="mc-apply" id="mc-pSave">儲存到試算表</button><span class="mc-msg" id="mc-pMsg"></span></div>
+<div class="mc-note">金額都以今日幣值填寫，勞保勞退金額請自行到勞保局試算。勞退實際不一定隨通膨調整，這裡假設會，結果偏樂觀。海外所得基本稅額未計。</div>
 <button class="mc-run-btn" id="mc-run">執行模擬</button>
 
 <div id="mc-results" style="display:none;">
@@ -999,7 +1008,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
     <div class="settings-section"><div class="settings-section-title">🤖 Anthropic API</div><div class="settings-note">API Key 優先從 Google Sheets 設定!B4 自動載入；手動填寫後儲存亦可。</div><div class="settings-field"><label class="settings-label">API Key</label><input type="password" class="settings-input" id="input-apikey" placeholder="sk-ant-..."></div></div>
     <div class="settings-section"><div class="settings-section-title">📊 Google Sheets 連結</div><div class="settings-note">授權後自動從「持股資訊」分頁讀取持股，跨裝置同步。</div><div class="settings-field"><label class="settings-label">試算表 ID</label><input type="text" class="settings-input" id="input-sheetid" placeholder="試算表網址中的長串ID"></div><button class="btn-google" id="btn-google-auth" onclick="startGoogleAuth()"><span>🔗</span><span id="google-auth-text">連結 Google 帳號</span></button></div>
     <div class="settings-section"><div class="settings-section-title">🚀 GitHub 自動上傳</div><div class="settings-note">GitHub PAT 優先從試算表「設定」分頁 B1 讀取。</div><div class="settings-field"><label class="settings-label">GitHub PAT</label><input type="password" class="settings-input" id="input-github-pat" placeholder="github_pat_..."></div><div class="settings-field"><label class="settings-label">Repo（owner/name）</label><input type="text" class="settings-input" id="input-github-repo" placeholder="RileyLiu/investment-dashboard"></div><div class="settings-field"><label class="settings-label">Branch</label><input type="text" class="settings-input" id="input-github-branch" placeholder="main"></div></div>
-    <div class="settings-section"><div class="settings-section-title">🔧 預測分頁遷移（v4.20.0）</div><div class="settings-note">把持股的舊預測分頁改成新版定義（台股與 ETF 不處理）。每檔先備份為「_舊」，輸入數字沿用、複查記錄保留；結果寫入「估值遷移對照」分頁。</div><button class="refresh-btn" onclick="awMigrateRun('pilot')">先試跑 STX／SKHY／AMZN</button> <button class="refresh-btn" onclick="awMigrateRun('rest')">遷移其餘持股</button> <button class="refresh-btn" onclick="awRebuildRun('pilot')">♻️ 重建預測分頁：試跑 AMKR</button> <button class="refresh-btn" onclick="awRebuildRun('rest')">♻️ 重建指定代號</button> <button class="refresh-btn" onclick="awStyleRun('SKHY')">🎨 排版試做：SKHY</button> <button class="refresh-btn" onclick="awStyleRun('held')">🎨 排版：全部持股分頁</button><div id="mig-log" style="margin-top:8px;font-family:var(--font-mono);font-size:10px;line-height:1.6;color:var(--text-muted);max-height:180px;overflow:auto"></div></div>
+    <div class="settings-section"><div class="settings-section-title">🔧 預測分頁遷移（v4.20.0）</div><div class="settings-note">把持股的舊預測分頁改成新版定義（台股與 ETF 不處理）。每檔先備份為「_舊」，輸入數字沿用、複查記錄保留；結果寫入「估值遷移對照」分頁。</div><button class="refresh-btn" onclick="awMigrateRun('pilot')">先試跑 STX／SKHY／AMZN</button> <button class="refresh-btn" onclick="awMigrateRun('rest')">遷移其餘持股</button> <button class="refresh-btn" onclick="awRebuildRun('pilot')">♻️ 重建預測分頁：試跑 AMKR</button> <button class="refresh-btn" onclick="awRebuildRun('rest')">♻️ 重建指定代號</button> <button class="refresh-btn" onclick="awStyleRun('SKHY')">🎨 排版試做：SKHY</button> <button class="refresh-btn" onclick="awStyleRun('held')">🎨 排版：全部持股分頁</button><div id="mig-log" style="margin-top:8px;font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--text-muted);max-height:180px;overflow:auto"></div></div>
     <button class="btn-save" onclick="saveSettings()">儲存設定</button>
     <button class="btn-cancel" onclick="closeModal('settings-modal')">取消</button>
   </div>
@@ -1100,7 +1109,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.28.0';
+const VERSION='v4.29.0';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1114,6 +1123,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.29.0',date:'2026-12-31',notes:'✦ 首頁新增「下一步」卡片<br>✦ 蒙地卡羅加入勞保勞退、大額支出、美股股息預扣稅<br>✦ FIRE 進度含可投資現金<br>✦ 放大最小字級、提高次要文字對比'},
   {v:'4.28.0',date:'2026-12-31',notes:'✦ 配置健診新增壓力測試（股災／半導體重挫／台幣升值），顯示台幣金額，跌幅超過 30% 亮紅燈<br>✦ 新增半導體曝險上限 35%<br>✦ 集中度改看單一公司曝險（上限 15%），寬基 ETF 不計'},
   {v:'4.27.0',date:'2026-12-31',notes:'✦ 個人參數改讀 Sheets「財富規劃」分頁，原始碼不再放年齡、投入、支出與保留現金<br>✦ 修正：中位數 FIRE 年齡改算全部模擬路徑<br>✦ 修正：槓桿／反向 ETF 判定與曝險倍數<br>✦ 修正：快取載入時匯率沿用同步當時的值<br>✦ 往後推算改為今日幣值並扣報酬打折'},
   {v:'4.26.0',date:'2026-12-22',notes:'✦ 新增「績效（含現金）」：XIRR 與核心 ETF 基準，2027/1/1 起算，存提款記在「資金流水」分頁<br>✦ 核心／衛星區新增台積電穿透（上限 25%，超過提示停買 2330）<br>✦ FIRE 目標改為動態：月支出 × 25 年並隨通膨調整<br>✦ 資產快照改由 GAS 每日寫入（含現金與總資產），網頁不再寫<br>✦ 有論文但沒檢核日期的持股顯示「尚未檢核」<br>✦ 修正行動紀錄寫入失敗沒有提示'},
@@ -1597,7 +1607,7 @@ function updateIndexHovers(){
     for(const x of items)tiers[tierOf(x.h,x.m)].push(x.h);
     tiers.forEach(t=>t.sort((a,b)=>twd(b)-twd(a)));
     if(el){
-      if(!items.length)el.innerHTML='<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">'+emptyMsg+'</div>';
+      if(!items.length)el.innerHTML='<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">'+emptyMsg+'</div>';
       else{
         let html='<div class="tt-holding-row tt-head"><span>代號</span><span style="text-align:right">現價</span><span style="text-align:right">佔組合</span><span style="text-align:right">損益</span></div>';
         tiers.forEach((t,i)=>{if(t.length)html+='<div class="tt-group">── '+TIER_LABEL[i]+' ──</div>'+t.map(renderRow).join('');});
@@ -1851,7 +1861,7 @@ function showRecoveryTooltip(evt,ticker){
     {range:'≥ 61.8%',label:'強勢回升',desc:'跌幅大致收復，趨勢可能轉多',active:pct>=61.8&&pct<100,color:'var(--green)'},
     {range:'= 100%',label:'完全收復',desc:'股價已回到波段前高',active:pct>=100,color:'var(--accent)'},
   ];
-  const zoneRows=zones.map(z=>`<div class="tt-row"${z.active?' style="background:rgba(255,255,255,0.07);border-radius:4px;margin:0 -6px;padding:4px 6px"':''}><span class="tt-label" style="color:${z.active?z.color:'var(--text-muted)'}">${z.range}${z.active?' ◀ 目前':''}</span><span class="tt-val" style="color:${z.active?z.color:'var(--text-muted)'};font-size:10px">${z.label}</span></div>`).join('');
+  const zoneRows=zones.map(z=>`<div class="tt-row"${z.active?' style="background:rgba(255,255,255,0.07);border-radius:4px;margin:0 -6px;padding:4px 6px"':''}><span class="tt-label" style="color:${z.active?z.color:'var(--text-muted)'}">${z.range}${z.active?' ◀ 目前':''}</span><span class="tt-val" style="color:${z.active?z.color:'var(--text-muted)'};font-size:11px">${z.label}</span></div>`).join('');
   const curColor=pct<38.2?'var(--red)':pct<61.8?'var(--yellow)':'var(--green)';
   tt.innerHTML=`<div class="tt-title">${esc(ticker)} 回檔收復比 · 判斷邏輯</div>
     <div class="tt-row"><span class="tt-label">目前收復比</span><span class="tt-val" style="color:${curColor};font-weight:700">${pct.toFixed(1)}%</span></div>
@@ -1862,7 +1872,7 @@ function showRecoveryTooltip(evt,ticker){
     <div class="tt-title">區間解讀</div>
     ${zoneRows}
     <div class="tt-divider"></div>
-    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);line-height:1.6;">公式：(現價-波段低點)÷(波段高點-波段低點)<br>波段高低點由 GAS 每日計算：近1年最高收盤價 → 其後最低收盤價（需跌幅≥12%才成立）</div>`;
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.6;">公式：(現價-波段低點)÷(波段高點-波段低點)<br>波段高低點由 GAS 每日計算：近1年最高收盤價 → 其後最低收盤價（需跌幅≥12%才成立）</div>`;
   const rect=evt.currentTarget.getBoundingClientRect();
   tt.style.display='block';
   let left=rect.left;
@@ -1882,7 +1892,7 @@ function renderRecoveryHTML(ticker){
   if(pct==null)return'';
   const c=pct<38.2?'var(--red)':pct<61.8?'var(--yellow)':'var(--green)';
   const label=pct<38.2?'弱勢反彈':pct<61.8?'觀察區':pct>=100?'完全收復':'強勢回升';
-  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)"><span onmouseenter="showRecoveryTooltip(event,'${ticker}')" onmouseleave="hideRecoveryTooltip()" style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;cursor:help;border-bottom:1px dotted var(--text-muted)">回檔收復比</span><span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:${c}">${pct.toFixed(0)}% <span style="color:var(--text-muted);font-weight:400">${label}</span></span></div>`;
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)"><span onmouseenter="showRecoveryTooltip(event,'${ticker}')" onmouseleave="hideRecoveryTooltip()" style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;cursor:help;border-bottom:1px dotted var(--text-muted)">回檔收復比</span><span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:${c}">${pct.toFixed(0)}% <span style="color:var(--text-muted);font-weight:400">${label}</span></span></div>`;
 }
 async function fetchAllDCF(){
   if(!googleToken)return;
@@ -2006,10 +2016,10 @@ async function buildWatchlistFromSheets(rows){
 
 async function syncSheets(){
   const banner=document.getElementById('sync-status');
-  if(!googleToken){banner.innerHTML=`<div class="sync-banner error">⚠ 尚未連結 Google 帳號 <button class="btn-nav" style="margin-left:auto;font-size:9px" onclick="openSettings()">開啟設定</button></div>`;return;}
+  if(!googleToken){banner.innerHTML=`<div class="sync-banner error">⚠ 尚未連結 Google 帳號 <button class="btn-nav" style="margin-left:auto;font-size:11px" onclick="openSettings()">開啟設定</button></div>`;return;}
   banner.innerHTML=`<div class="sync-banner"><div class="loading-spinner" style="width:14px;height:14px;border-width:1.5px;margin:0"></div>&nbsp;正在從試算表同步...</div>`;
   const rows=await fetchSheetRows();
-  if(!rows){banner.innerHTML=`<div class="sync-banner error">⚠ 同步失敗，請重新授權 <button class="btn-nav" style="margin-left:auto;font-size:9px" onclick="openSettings()">重新授權</button></div>`;return;}
+  if(!rows){banner.innerHTML=`<div class="sync-banner error">⚠ 同步失敗，請重新授權 <button class="btn-nav" style="margin-left:auto;font-size:11px" onclick="openSettings()">重新授權</button></div>`;return;}
   try{
     const pr=await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values/%E8%A8%AD%E5%AE%9A!B1`,{headers:{Authorization:`Bearer ${googleToken}`}});
     const pj=await pr.json();const pv=pj.values?.[0]?.[0]?.trim();if(pv)githubPAT=pv;
@@ -2037,6 +2047,7 @@ async function syncSheets(){
   await fetchCoreConfig();
   renderHealthPage(meta);
   try{renderCorePanel();}catch(e){console.warn('[核心/衛星]',e);}
+  lastSyncAt=Date.now();try{renderNextStep(meta);}catch(e){console.warn('[下一步]',e);}
   fetchFIREProgress();
   renderPerformance();
   // 讀取 AAII 情緒數據（設定!B15:B18）
@@ -2088,10 +2099,10 @@ function renderAllocTip(boxId,rows,invested,target,gap,pct){
     +'<div class="tt-row"><span class="tt-label">目標</span><span class="tt-val">'+wan(target)+'</span></div>'
     +'<div class="tt-row"><span class="tt-label">還差</span><span class="tt-val">'+wan(gap)+'</span></div>'
     +'<div class="tt-row"><span class="tt-label">達成率</span><span class="tt-val">'+pct.toFixed(1)+'%</span></div>'
-    +'<div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:10px;line-height:1.5">切片金額依 Sheets 達成率校準，匯率差異以佔比為準</div>'
+    +'<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">切片金額依 Sheets 達成率校準，匯率差異以佔比為準</div>'
     +'</div><div class="alloc-tip-r"><div class="tt-title">持股分布（依成本）</div>'
     +(sum>0?'<div style="display:flex;justify-content:center;margin:2px 0 8px"><svg viewBox="0 0 100 100" width="104" height="104">'+arcs+'</svg></div>'+legend
-      :'<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted)">無持股</div>')
+      :'<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">無持股</div>')
     +'</div></div>';
 }
 
@@ -2289,11 +2300,42 @@ function renderRiskPanel(){
     ${k.scenarios.map(x=>row(x.name,`${wan(x.loss)}（${(-x.pct).toFixed(0)}%）`,col(x.pct,RISK.ddLine))).join('')}
     ${row('半導體曝險（估計）',`${k.semiPct.toFixed(0)}% / 上限 ${RISK.semiCap}%`,col(k.semiPct,RISK.semiCap))}
     ${row('單一公司最高'+(top?` · ${esc(top.t)}`:''),`${top?top.pct.toFixed(0):0}% / 上限 ${RISK.singleCap}%`,col(top?top.pct:0,RISK.singleCap))}
-    <div style="font-size:10px;color:var(--text-secondary);margin-top:8px;line-height:1.7">紅燈＝跌幅超過 ${RISK.ddLine}% 或超過上限。分母是持股市值（不含銀行現金）。情境是假設值，不是預測。<br>ETF 內含的公司只穿透台積電；半導體權重為粗估。${coreCfg.tsmW?'':'<br>讀不到 核心配置!G:H，台積電未穿透。'}</div></div>`;
+    <div style="font-size:11px;color:var(--text-secondary);margin-top:8px;line-height:1.7">紅燈＝跌幅超過 ${RISK.ddLine}% 或超過上限。分母是持股市值（不含銀行現金）。情境是假設值，不是預測。<br>ETF 內含的公司只穿透台積電；半導體權重為粗估。${coreCfg.tsmW?'':'<br>讀不到 核心配置!G:H，台積電未穿透。'}</div></div>`;
+}
+// v4.29.0 下一步：依序 預備金 → 風險超限 → 核心缺口 → 衛星便宜
+function nextSteps(x){
+  const out=[],wan=n=>'NT$'+(n/10000).toFixed(0)+'萬';
+  if(x.reserve!=null&&x.cash<x.reserve)out.push({lv:'red',t:'先補預備金',d:`還差 ${wan(x.reserve-x.cash)}，補足前不加碼`});
+  const k=x.risk;
+  if(k){
+    const worst=Math.max(...k.scenarios.map(v=>v.pct));
+    if(worst>RISK.ddLine)out.push({lv:'red',t:'降低整體風險',d:`壓力情境最多下跌 ${worst.toFixed(0)}%，超過 ${RISK.ddLine}%`});
+    if(k.semiPct>RISK.semiCap)out.push({lv:'red',t:'停止加碼半導體',d:`曝險約 ${k.semiPct.toFixed(0)}%，上限 ${RISK.semiCap}%`});
+    const c=k.companies[0];
+    if(c&&c.pct>RISK.singleCap)out.push({lv:'red',t:`停止加碼 ${c.t}`,d:`單一公司 ${c.pct.toFixed(0)}%，上限 ${RISK.singleCap}%`});
+  }
+  if(x.levPct>10)out.push({lv:'red',t:'降低槓桿',d:`槓桿曝險 ${x.levPct.toFixed(0)}%，上限 10%`});
+  if(x.cs&&x.cs.next)out.push({lv:'blue',t:`${out.some(v=>v.t==='先補預備金')?'預備金補足後投':'下一筆投'} ${x.cs.next.ticker}`,d:`目前 ${x.cs.next.cur.toFixed(0)}% / 目標 ${x.cs.next.target.toFixed(0)}%`});
+  if(x.cs&&x.cs.satPct<x.cs.cap){const cheap=x.cs.sat.filter(v=>v.mos!=null&&v.mos>=20&&v.th!=='no');if(cheap.length)out.push({lv:'green',t:'衛星有安全邊際',d:cheap.map(v=>`${v.ticker} MOS ${v.mos.toFixed(0)}%`).join('、')});}
+  return out;
+}
+let lastSyncAt=null;
+function renderNextStep(meta){
+  const box=el('next-step');if(!box||!holdingsData.length||!meta)return;
+  const cs=computeCoreSat();cs.cap=coreCfg.satCap;
+  const total=holdingsData.reduce((a,h)=>a+h.price*h.shares*(h.currency==='USD'?usdTwd:1),0);
+  const lev=holdingsData.reduce((a,h)=>a+(leverageOf(h.ticker)?h.price*h.shares*(h.currency==='USD'?usdTwd:1)*Math.abs(leverageOf(h.ticker)):0),0);
+  const list=nextSteps({reserve:reserveTarget(),cash:meta.pureCash||0,risk:computeRisk(holdingsData,coreCfg.tsmW,usdTwd),levPct:total>0?lev/total*100:0,cs});
+  const col={red:'var(--red)',blue:'var(--accent)',green:'var(--green)'};
+  const item=(v,big)=>`<div style="border-left:3px solid ${col[v.lv]};padding:2px 0 2px 12px;margin-bottom:8px"><div style="font-size:${big?20:14}px;font-weight:700">${esc(v.t)}</div><div style="font-size:13px;color:var(--text-secondary)">${esc(v.d)}</div></div>`;
+  const rest=list.slice(1),buy=rest.find(v=>v.lv==='blue');
+  const when=lastSyncAt?new Date(lastSyncAt).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):'—';
+  box.style.display='block';
+  box.innerHTML=`<div class="alloc-card"><div class="alloc-label">下一步 · 資料 ${when}</div>${list.length?item(list[0],true):'<div style="font-size:16px">目前沒有需要處理的事</div>'}${buy?item(buy):''}${rest.filter(v=>v!==buy).length?`<details><summary style="cursor:pointer;font-size:13px;color:var(--text-secondary);padding:6px 0">其他 ${rest.filter(v=>v!==buy).length} 項</summary>${rest.filter(v=>v!==buy).map(v=>item(v)).join('')}</details>`:''}</div>`;
 }
 function tsmcCardHTML(){
   const t=computeTsmc(holdingsData,coreCfg.tsmW,coreCfg.tsmCap);
-  const small='font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:8px;line-height:1.6';
+  const small='font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.6';
   if(!t)return`<div class="alloc-card"><div class="alloc-label">台積電穿透</div><div style="${small}">讀不到 核心配置!G:H 的 ETF 權重，按「重新同步」再試</div></div>`;
   const c={red:'var(--red)',yellow:'var(--yellow)',green:'var(--green)'}[t.lv];
   const msg=t.lv==='red'?'超過上限：停止新增 2330（006208、SMH 定期定額照常，不需賣出）':t.lv==='yellow'?'接近上限，新增 2330 前先想一下':'在上限內';
@@ -2316,22 +2358,22 @@ function renderCorePanel(){
   const sec=el('coresat-section'),body=el('coresat-body');if(!sec||!body)return;
   sec.style.display='block';
   const g='display:grid;grid-template-columns:1.1fr 0.9fr 0.9fr 1.3fr;gap:6px;font-family:var(--font-mono);font-size:11px;padding:5px 0;border-bottom:1px solid var(--border);align-items:center';
-  const hd=a=>`<div style="${g};color:var(--text-muted);font-size:9px;letter-spacing:0.08em">${a.map(x=>`<div>${x}</div>`).join('')}</div>`;
+  const hd=a=>`<div style="${g};color:var(--text-muted);font-size:11px;letter-spacing:0.08em">${a.map(x=>`<div>${x}</div>`).join('')}</div>`;
   const coreRows=cs.core.map(x=>{const isN=cs.next&&cs.next.ticker===x.ticker;const dc=Math.abs(x.dev)>5?'var(--yellow)':'var(--text-secondary)';
-    return`<div style="${g}"><div style="font-weight:600">${isN?'⭐ ':''}${esc(x.ticker)}</div><div>${x.cur.toFixed(1)}%</div><div>${x.target.toFixed(0)}% <span style="color:${dc};font-size:9px">${x.dev>=0?'+':''}${x.dev.toFixed(1)}</span></div><div>${x.need>0?wan(x.need):'—'}</div></div>`;}).join('');
+    return`<div style="${g}"><div style="font-weight:600">${isN?'⭐ ':''}${esc(x.ticker)}</div><div>${x.cur.toFixed(1)}%</div><div>${x.target.toFixed(0)}% <span style="color:${dc};font-size:11px">${x.dev>=0?'+':''}${x.dev.toFixed(1)}</span></div><div>${x.need>0?wan(x.need):'—'}</div></div>`;}).join('');
   const sc={gray:'var(--text-muted)',red:'var(--red)',yellow:'var(--yellow)'};
   const tgt=cs.next?cs.next.ticker:'核心';
   const satRows=cs.sat.length?cs.sat.map(x=>{const s=x.sig;
-    const sig=s?`<span style="color:${sc[s.lv]}">● ${s.txt}</span><div style="font-size:9px;color:var(--text-muted)">約 ${wan(s.amt)} → ${esc(tgt)}</div>`:`<span style="color:var(--text-muted)">${x.mos==null?'無 DCF':'—'}</span>`;
+    const sig=s?`<span style="color:${sc[s.lv]}">● ${s.txt}</span><div style="font-size:11px;color:var(--text-muted)">約 ${wan(s.amt)} → ${esc(tgt)}</div>`:`<span style="color:var(--text-muted)">${x.mos==null?'無 DCF':'—'}</span>`;
     return`<div style="${g}"><div style="font-weight:600">${esc(x.ticker)}</div><div>${x.pct.toFixed(1)}%</div><div>${x.mos==null?'—':(x.mos>=0?'+':'')+x.mos.toFixed(0)+'%'}</div><div>${sig}</div></div>`;}).join(''):`<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);padding:6px 0">無衛星持股</div>`;
   body.innerHTML=`
     ${tsmcCardHTML()}
     <div class="alloc-card"><div class="alloc-label">核心 ETF · ${wan(cs.coreTotal)} · 佔持股 ${cs.corePct.toFixed(1)}%</div>
       ${hd(['代號','目前','目標 / 偏離','還差'])}${coreRows}
-      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:8px;line-height:1.6">⭐ 最低於目標＝下一筆投入；還差以目前核心規模計 · 來源：${coreCfg.src==='Sheets'?'Sheets 核心配置':'預設 A（讀不到 Sheets）'}</div></div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.6">⭐ 最低於目標＝下一筆投入；還差以目前核心規模計 · 來源：${coreCfg.src==='Sheets'?'Sheets 核心配置':'預設 A（讀不到 Sheets）'}</div></div>
     <div class="alloc-card"><div class="alloc-label">衛星 · ${wan(cs.satTotal)} · <span style="color:${over?'var(--red)':'var(--green)'}">${cs.satPct.toFixed(1)}%</span> / 上限 ${cap.toFixed(0)}%</div>
       ${hd(['代號','佔持股','MOS','C 規則'])}${satRows}
-      <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-top:8px;line-height:1.6">C 規則：MOS &lt; ${coreCfg.c1.toFixed(0)}% 轉 1/3、&lt; ${coreCfg.c2.toFixed(0)}% 再轉 1/3、論文失效全轉；轉出投入最低於目標的核心 ETF。僅提示，不自動交易</div></div>`;
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.6">C 規則：MOS &lt; ${coreCfg.c1.toFixed(0)}% 轉 1/3、&lt; ${coreCfg.c2.toFixed(0)}% 再轉 1/3、論文失效全轉；轉出投入最低於目標的核心 ETF。僅提示，不自動交易</div></div>`;
 }
 
 // === 資產快照 ===
@@ -2377,7 +2419,8 @@ async function fetchFIREProgress(){
       gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${getSheetId()}/values:batchGet?ranges=${encodeURIComponent('財富規劃!E2')}&ranges=${encodeURIComponent('財富規劃!G27:G28')}`,{headers:{Authorization:`Bearer ${googleToken}`}})
     ]);
     const vr=(await rf.json()).valueRanges||[];
-    const actual=snaps.length?snaps[snaps.length-1].total*10000:0;
+    // v4.29.0：持股＋可投資現金（現金扣掉預備金）
+    const actual=snaps.length?snaps[snaps.length-1].total*10000+((lastMeta&&lastMeta.deployable)||0):0;
     const tgt=computeFireTarget(vr[1]?.values?.[0]?.[0],vr[0]?.values?.[0]?.[0],vr[1]?.values?.[1]?.[0],new Date().getFullYear());
     if(!tgt){const s=document.getElementById('fire-pct-sub');if(s)s.textContent='缺 財富規劃!G27 月支出';return;}
     if(!actual)return;
@@ -2417,7 +2460,7 @@ async function loadHoldings(){
     }
   }catch(e){_logErr('L1753',e);}
   if(googleToken)await syncSheets();
-  else{document.getElementById('sync-status').innerHTML=`<div class="sync-banner error">⚠ 請先連結 Google 帳號 <button class="btn-nav" style="margin-left:auto;font-size:9px" onclick="openSettings()">開啟設定</button></div>`;renderHoldings();}
+  else{document.getElementById('sync-status').innerHTML=`<div class="sync-banner error">⚠ 請先連結 Google 帳號 <button class="btn-nav" style="margin-left:auto;font-size:11px" onclick="openSettings()">開啟設定</button></div>`;renderHoldings();}
 }
 
 // === HOLDINGS PAGE ===
@@ -2487,12 +2530,12 @@ function renderHoldings(){
     const lc=faithParse((thesisCache[h.ticker]||{}).faith);
     const _dl=lc?(180-Math.floor((Date.now()-lc.getTime())/86400000)):null;
     const _fc=_dl!=null?(_dl<=0?'var(--red)':_dl<=30?'var(--yellow)':'var(--text-muted)'):'';
-    const fHTML=lc?('<span style="font-family:var(--font-mono);font-size:9px;color:'+_fc+'">'+((_dl<=0)?('逾期 '+Math.abs(_dl)+' 天'):(_dl+' 天後信仰檢核'))+'</span>'):((thesisCache[h.ticker]||{}).thesis?'<span style="font-family:var(--font-mono);font-size:9px;color:var(--yellow)">尚未檢核</span>':'<span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted)">未設定檢核</span>');
+    const fHTML=lc?('<span style="font-family:var(--font-mono);font-size:11px;color:'+_fc+'">'+((_dl<=0)?('逾期 '+Math.abs(_dl)+' 天'):(_dl+' 天後信仰檢核'))+'</span>'):((thesisCache[h.ticker]||{}).thesis?'<span style="font-family:var(--font-mono);font-size:11px;color:var(--yellow)">尚未檢核</span>':'<span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">未設定檢核</span>');
     const ebHTML=getEarningsBadgeHTML(h.ticker);
     const _tc=thesisCache[h.ticker]||{};const _tstat=_tc.status||null;const _th=_tc.health||null;const _thHTML=thesisHealthBadgeHTML(_th);
     const _statMap={yes:{lbl:'論文成立',c:'var(--green)',bg:'var(--green-dim)'},partial:{lbl:'持觀察',c:'var(--yellow)',bg:'var(--yellow-dim)'},no:{lbl:'論文失效',c:'var(--red)',bg:'var(--red-dim)'},adjust:{lbl:'動態調整',c:'var(--accent)',bg:'var(--accent-dim)'}};
     const _sm2=_tstat?_statMap[_tstat]:null;
-    const thesisTagHTML=_sm2?`<span style="font-family:var(--font-mono);font-size:9px;font-weight:600;padding:1px 6px;border-radius:3px;background:${_sm2.bg};color:${_sm2.c};border:1px solid ${_sm2.c}40;margin-left:6px">${_sm2.lbl}</span>`:'';
+    const thesisTagHTML=_sm2?`<span style="font-family:var(--font-mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;background:${_sm2.bg};color:${_sm2.c};border:1px solid ${_sm2.c}40;margin-left:6px">${_sm2.lbl}</span>`:'';
     let _borderCol=h.type==='cash'?'rgba(52,211,153,0.5)':h.type==='etf'||h.type==='wave'?'rgba(167,139,250,0.5)':'rgba(56,189,248,0.5)';
     let _bgTint=h.type==='cash'?'rgba(52,211,153,0.04)':h.type==='etf'||h.type==='wave'?'rgba(167,139,250,0.04)':'rgba(56,189,248,0.04)';
     if(_th&&_th.fail>0){_borderCol='rgba(248,113,113,0.85)';_bgTint='rgba(248,113,113,0.07)';}
@@ -2517,7 +2560,7 @@ function renderTechIndicators(h){
   if(h.pe!=null&&h.peL!=null&&h.peH!=null&&h.peH>h.peL){const pos=Math.max(0,Math.min(100,((h.pe-h.peL)/(h.peH-h.peL))*100));const mc=pos<33?'#34d399':pos<66?'#fbbf24':'#f87171';html+=`<div class="tech-row"><span class="tech-label">PE位階</span><div class="tech-track" style="background:linear-gradient(to right,#34d399,#fbbf24,#f87171)"><div class="tech-dot" style="left:${pos}%;background:${mc}"></div></div><span class="tech-val">${h.pe.toFixed(1)}x</span></div>`;}
   if(h.price!=null&&h.w52low!=null&&h.w52high!=null&&h.w52high>h.w52low){const pos=Math.max(0,Math.min(100,((h.price-h.w52low)/(h.w52high-h.w52low))*100));const mc=pos<30?'#34d399':pos<70?'#fbbf24':'#f87171';html+=`<div class="tech-row"><span class="tech-label">52周高低</span><div class="tech-track" style="background:linear-gradient(to right,#34d399,#fbbf24,#f87171)"><div class="tech-dot" style="left:${pos}%;background:${mc}"></div></div><span class="tech-val">${pos.toFixed(0)}%</span></div>`;}
   if(h.ma200pct!=null){const ma=h.ma200pct;const mc=ma>20?'#f87171':ma>10?'#fbbf24':ma<-10?'#34d399':'#7a9abf';const bp=Math.max(2,Math.min(98,50+ma*1.2));html+=`<div class="tech-row"><span class="tech-label">200MA偏離</span><div class="tech-track" style="background:linear-gradient(to right,#34d399,#7a9abf,#f87171)"><div class="tech-dot" style="left:${bp}%;background:${mc}"></div></div><span class="tech-val" style="color:${mc}">${ma>0?'+':''}${ma.toFixed(1)}%${Math.abs(ma)>20?'⚠':''}</span></div>`;}
-  if(!html)html=`<div style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted)">—</div>`;
+  if(!html)html=`<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">—</div>`;
   return html;
 }
 
@@ -2570,7 +2613,7 @@ async function fetchCashFlows(){
 async function renderPerformance(){
   const sec=el('perf-section'),body=el('perf-body');if(!sec||!body||!googleToken)return;
   const mono='font-family:var(--font-mono)';
-  const note=t=>`<div style="${mono};font-size:10px;color:var(--text-muted);line-height:1.7">${t}</div>`;
+  const note=t=>`<div style="${mono};font-size:11px;color:var(--text-muted);line-height:1.7">${t}</div>`;
   sec.style.display='block';
   try{
     const[snaps,cf]=await Promise.all([fetchAssetSnapshots(),fetchCashFlows()]);
@@ -2581,7 +2624,7 @@ async function renderPerformance(){
     if(res.status!=='ok'){body.innerHTML=note(`${PERF_START.replace(/-/g,'/')} 起算，滿兩筆每日快照後開始顯示。<br>${lastTxt}<br>之後投資帳戶有存入或提領時，記到試算表「資金流水」分頁。`+warn);return;}
     const col=v=>v>=0?'var(--red)':'var(--green)';
     const pc=v=>v==null?'—':(v>=0?'+':'')+(v*100).toFixed(2)+'%';
-    const cell=(lbl,v,sub)=>`<div><div class="total-pnl-label">${lbl}</div><div style="${mono};font-size:22px;font-weight:600;color:${v==null?'var(--text-muted)':col(v)}">${pc(v)}</div><div style="${mono};font-size:10px;color:var(--text-muted)">${sub}</div></div>`;
+    const cell=(lbl,v,sub)=>`<div><div class="total-pnl-label">${lbl}</div><div style="${mono};font-size:22px;font-weight:600;color:${v==null?'var(--text-muted)':col(v)}">${pc(v)}</div><div style="${mono};font-size:11px;color:var(--text-muted)">${sub}</div></div>`;
     const ann=r=>(r==null||res.days<365)?null:Math.pow(1+r,365/res.days)-1;
     const sub=r=>res.days<365?'期間報酬（未滿一年不年化）':`年化 XIRR ${pc(ann(r))}`;
     const diff=(res.mine!=null&&res.bench!=null)?res.mine-res.bench:null;
@@ -2716,9 +2759,9 @@ function renderWatchlist(){
         mosD=(d.mos>=0?'+':'')+d.mos.toFixed(0)+'%';
         // 說明小字
         const mosAbs=Math.abs(d.mos).toFixed(0);
-        if(d.mos>=30)mosD+=`<div style="font-family:var(--font-mono);font-size:9px;color:var(--green);margin-top:2px">深度折扣 ${mosAbs}%</div>`;
-        else if(d.mos>=0)mosD+=`<div style="font-family:var(--font-mono);font-size:9px;color:var(--yellow);margin-top:2px">距合理價折扣 ${mosAbs}%</div>`;
-        else mosD+=`<div style="font-family:var(--font-mono);font-size:9px;color:var(--red);margin-top:2px">現價高估 ${mosAbs}%</div>`;
+        if(d.mos>=30)mosD+=`<div style="font-family:var(--font-mono);font-size:11px;color:var(--green);margin-top:2px">深度折扣 ${mosAbs}%</div>`;
+        else if(d.mos>=0)mosD+=`<div style="font-family:var(--font-mono);font-size:11px;color:var(--yellow);margin-top:2px">距合理價折扣 ${mosAbs}%</div>`;
+        else mosD+=`<div style="font-family:var(--font-mono);font-size:11px;color:var(--red);margin-top:2px">現價高估 ${mosAbs}%</div>`;
         // DCF位置%
         if(d.conservative!=null&&d.optimistic!=null&&d.optimistic>d.conservative){
           const cp2=getLivePrice(s.ticker)||d.currentPrice||0;
@@ -2726,7 +2769,7 @@ function renderWatchlist(){
           const dcfPct=range2>0?Math.max(0,Math.min(100,((cp2-low2)/range2)*100)):null;
           if(dcfPct!=null){
             const pc=dcfPct<30?'var(--green)':dcfPct<70?'var(--yellow)':'var(--red)';
-            mosD+=`<div style="font-family:var(--font-mono);font-size:9px;color:${pc};margin-top:2px">DCF ${dcfPct.toFixed(0)}% 位置</div>`;
+            mosD+=`<div style="font-family:var(--font-mono);font-size:11px;color:${pc};margin-top:2px">DCF ${dcfPct.toFixed(0)}% 位置</div>`;
           }
         }
       }
@@ -2736,10 +2779,10 @@ function renderWatchlist(){
     let valHTML;
     if(s.ticker==='TQQQ'){
       const lbl=getTQQQLabel(pos52);
-      valHTML=`<div><div class="metric-label">操作建議</div><div class="metric-value"><span class="val-badge ${lbl.badge}">${lbl.text}</span><div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:4px;">預期 ${lbl.ret}</div></div></div>`;
+      valHTML=`<div><div class="metric-label">操作建議</div><div class="metric-value"><span class="val-badge ${lbl.badge}">${lbl.text}</span><div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">預期 ${lbl.ret}</div></div></div>`;
     }else if(s.ticker==='SPY'){
       const lbl=getSPYLabel(pos52);
-      valHTML=`<div><div class="metric-label">加碼建議</div><div class="metric-value"><span class="val-badge ${lbl.badge}">${lbl.text}</span><div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);margin-top:4px;">${lbl.ret}</div></div></div>`;
+      valHTML=`<div><div class="metric-label">加碼建議</div><div class="metric-value"><span class="val-badge ${lbl.badge}">${lbl.text}</span><div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-top:4px;">${lbl.ret}</div></div></div>`;
     }else{
       valHTML=`<div><div class="metric-label">估值位階</div><div class="metric-value"><span class="val-badge ${vc}">${vtxt}</span></div></div>`;
     }
@@ -3529,7 +3572,7 @@ function thesisHealthBadgeHTML(h){
   if(h.fail)parts.push('<span style="color:var(--red)">'+h.fail+'\ud83d\udea8</span>');
   const tip=h.items.join('\n').replace(/"/g,'&quot;');
   const bcol=h.fail?'var(--red)':h.warn?'var(--yellow)':'var(--green)';
-  return '<span title="'+tip+'" style="font-family:var(--font-mono);font-size:9px;font-weight:600;padding:1px 6px;border-radius:3px;border:1px solid '+bcol+'40;background:transparent;margin-left:4px;cursor:help;white-space:nowrap">'+parts.join(' ')+'</span>';
+  return '<span title="'+tip+'" style="font-family:var(--font-mono);font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;border:1px solid '+bcol+'40;background:transparent;margin-left:4px;cursor:help;white-space:nowrap">'+parts.join(' ')+'</span>';
 }
 
 async function saveThesisToSheets(ticker,thesis,st,status){
@@ -3685,8 +3728,8 @@ function renderActionLog(actions){
       <div class="action-log-dot" style="background:${colors[a.priority]||'var(--text-muted)'}"></div>
       <div class="action-log-content">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-          <span style="font-family:var(--font-mono);font-size:9px;padding:1px 6px;border-radius:3px;background:${typeColors[a.type]||'var(--border)'}20;color:${typeColors[a.type]||'var(--text-muted)'};">${a.type||'ACTION'}</span>
-          <span style="font-family:var(--font-mono);font-size:9px;color:${colors[a.priority]||'var(--text-muted)'}">Priority: ${a.priority}</span>
+          <span style="font-family:var(--font-mono);font-size:11px;padding:1px 6px;border-radius:3px;background:${typeColors[a.type]||'var(--border)'}20;color:${typeColors[a.type]||'var(--text-muted)'};">${a.type||'ACTION'}</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:${colors[a.priority]||'var(--text-muted)'}">Priority: ${a.priority}</span>
         </div>
         <div class="action-log-text">${a.action}</div>
         <div class="action-log-meta">${a.reason}</div>
@@ -4070,9 +4113,9 @@ function renderTreemap(){
       const pnl=(h.price-h.cost)/h.cost*100;
       const pc=pnl>=0?'var(--red)':'var(--green)';
       const wt=totalPortfolio>0?(val/totalPortfolio*100):0;
-      return `<div class="treemap-tt-row"><span class="treemap-tt-ticker">${esc(h.ticker)}</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);flex:1;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(TW_NAMES[h.ticker]||h.name)}</span><span class="treemap-tt-pnl" style="color:${pc}">${pnl>=0?'+':''}${pnl.toFixed(1)}%</span><span class="treemap-tt-wt">${wt.toFixed(1)}%</span></div>`;
+      return `<div class="treemap-tt-row"><span class="treemap-tt-ticker">${esc(h.ticker)}</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);flex:1;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(TW_NAMES[h.ticker]||h.name)}</span><span class="treemap-tt-pnl" style="color:${pc}">${pnl>=0?'+':''}${pnl.toFixed(1)}%</span><span class="treemap-tt-wt">${wt.toFixed(1)}%</span></div>`;
     }).join('');
-    ttEl.innerHTML=`<div class="treemap-tt-title" style="color:${cell.color}">${esc(cell.name)}&nbsp;<span style="font-weight:400;color:var(--text-muted)">${cell.pct.toFixed(1)}%</span></div><div style="display:flex;justify-content:flex-end;gap:12px;font-family:var(--font-mono);font-size:9px;color:var(--text-muted);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border)"><span style="min-width:52px;text-align:right">損益%</span><span style="min-width:40px;text-align:right">佔比</span></div>${rows}`;
+    ttEl.innerHTML=`<div class="treemap-tt-title" style="color:${cell.color}">${esc(cell.name)}&nbsp;<span style="font-weight:400;color:var(--text-muted)">${cell.pct.toFixed(1)}%</span></div><div style="display:flex;justify-content:flex-end;gap:12px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border)"><span style="min-width:52px;text-align:right">損益%</span><span style="min-width:40px;text-align:right">佔比</span></div>${rows}`;
     ttEl.style.display='block';
     // 用 cell 的 offsetLeft/offsetTop（相對於 container）定位，避免滾動偏移問題
     const cW=parseInt(divEl.style.width)||60;
@@ -4098,7 +4141,7 @@ function renderTreemap(){
     const cw=Math.max(cell.w-3,10),ch=Math.max(cell.h-3,10);
     div.style.cssText=`left:${cell.x}px;top:${cell.y}px;width:${cw}px;height:${ch}px;background:${cell.color}20;border-color:${cell.color}50;`;
     const sm=cw<60||ch<50,ty=cw<35||ch<30;
-    if(!ty)div.innerHTML=`<div style="font-family:var(--font-mono);font-size:${sm?10:13}px;font-weight:700;color:${cell.color};text-align:center;padding:0 6px;line-height:1.3">${esc(cell.name)}</div><div style="font-family:var(--font-mono);font-size:${sm?9:12}px;color:${cell.color}cc;margin-top:2px">${cell.pct.toFixed(1)}%</div>${!sm?`<div style="font-family:var(--font-mono);font-size:9px;color:${cell.color}88;margin-top:3px;text-align:center;padding:0 4px">${cell.tickers.join(' · ')}</div>`:''}`;
+    if(!ty)div.innerHTML=`<div style="font-family:var(--font-mono);font-size:${sm?10:13}px;font-weight:700;color:${cell.color};text-align:center;padding:0 6px;line-height:1.3">${esc(cell.name)}</div><div style="font-family:var(--font-mono);font-size:${sm?9:12}px;color:${cell.color}cc;margin-top:2px">${cell.pct.toFixed(1)}%</div>${!sm?`<div style="font-family:var(--font-mono);font-size:11px;color:${cell.color}88;margin-top:3px;text-align:center;padding:0 4px">${cell.tickers.join(' · ')}</div>`:''}`;
     div.addEventListener('click',function(e){e.stopPropagation();if(activeCell===div){hideTreemapTT();return;}showTreemapTT(cell,div);});
     container.appendChild(div);
   });
@@ -4575,17 +4618,20 @@ function simulate(w,P,N,seed,keepPaths){
       const cw={};KEYS.forEach(k=>cw[k]=(w[k]||0)/tot);
       if(P.glideSmh&&age>=45){const cut=Math.min(cw.SMH,0.02*(age-44));cw.SMH-=cut;cw.VTI+=cut;}
       let sat=P.sat;if(P.glideSat){if(age>=P.ret)sat=Math.min(sat,0.10);else if(age>=45)sat=Math.min(sat,0.15);}
+      const drag=P.tax?0.3*KEYS.reduce((a,k)=>a+cw[k]*YIELD[k],0):0;
       const coreR=KEYS.reduce((a,k)=>a+cw[k]*b[k],0)-P.cut;
       const satR=b.SAT-P.cut+P.noise*randn(rnd);
-      const R=Math.max(-0.95,(1-sat)*coreR+sat*satR);
+      const R=Math.max(-0.95,(1-sat)*coreR+sat*satR-drag);
+      const lump=(P.lumps||[]).reduce((a,x)=>a+(x.age===age?x.amt:0),0)*Math.pow(1+P.infl,y);
       const infl=Math.pow(1+P.infl,y);
       if(age<P.ret){
         const c=P.dca*12*Math.pow(1+P.grow,y);
-        port=port*(1+R)+c*(1+R/2);
+        port=Math.max(0,port*(1+R)+c*(1+R/2)-lump);
         if(fireAge===null&&port/Math.pow(1+P.infl,y+1)>=fireNeed)fireAge=age+1;
         if(age+1===P.ret){const need=P.buf*spendY0*Math.pow(1+P.infl,y+1);cash=Math.min(port,need);port-=cash;retVals.push((port+cash)/Math.pow(1+P.infl,y+1));}
       }else{
-        const spend=spendY0*infl;
+        // 勞保勞退只在請領年齡後抵減支出；大額支出另外扣
+        const spend=Math.max(0,spendY0-(age>=P.claim?(P.pension||0):0))*infl+lump;
         port*=1+R;cash*=1.015;
         if(R<0&&cash>=spend)cash-=spend;
         else{port-=spend;if(port<0){cash+=port;port=0;}}
@@ -4606,8 +4652,34 @@ function simulate(w,P,N,seed,keepPaths){
   const fr=fireAges.map(a=>a===null?Infinity:a).sort((a,b)=>a-b),mid=fr[Math.floor(fr.length/2)];
   return{success:ok/N,retP10:q(0.1),retP50:q(0.5),medFire:Number.isFinite(mid)?mid:null,fireByRet:fireAges.filter(a=>a!==null&&a<=P.ret).length/N,fireAges,paths,finals,years,fireNeed};
 }
+const PLAN_TAB='人生規劃';
+const YIELD={VTI:0.012,QQQ:0.006,SMH:0.004,TW:0}; // 美股股息殖利率估計值
+function lumps(){return $('mc-pLumps').value.split('\n').map(l=>l.split(/[,，\s]+/).filter(Boolean).map(Number)).filter(a=>a.length===2&&a.every(n=>n>0)).map(([age,wanAmt])=>({age,amt:wanAmt*1e4}));}
+async function savePlan(){
+  const msg=$('mc-pMsg');
+  if(typeof googleToken==='undefined'||!googleToken){msg.textContent='請先連結 Google 帳號';return;}
+  try{
+    msg.textContent='寫入中…';
+    const meta=await sheetsApi('?fields=sheets.properties.title');
+    if(!meta.sheets.some(x=>x.properties.title===PLAN_TAB))await sheetsApi(':batchUpdate','POST',{requests:[{addSheet:{properties:{title:PLAN_TAB}}}]});
+    const rows=[['勞保月領',num('mc-pLabor')],['勞退月領',num('mc-pPension')],['請領年齡',num('mc-pClaim')],...lumps().map(x=>['大額支出',x.age,x.amt/1e4])];
+    while(rows.length<30)rows.push(['','','']);
+    await sheetsApi(`/values/${encodeURIComponent(PLAN_TAB+'!A1:C30')}?valueInputOption=RAW`,'PUT',{values:rows.map(r=>[r[0],r[1],r[2]??''])});
+    msg.textContent='已儲存';
+  }catch(e){console.warn('[人生規劃]',e);msg.textContent='儲存失敗：'+e.message;}
+}
+let planLoaded=false;
+async function loadPlan(){
+  if(planLoaded||typeof googleToken==='undefined'||!googleToken)return;
+  try{
+    const d=await sheetsApi(`/values/${encodeURIComponent(PLAN_TAB+'!A1:C30')}`);
+    const n=v=>parseFloat(String(v??'').replace(/,/g,''))||0,list=[],id={'勞保月領':'mc-pLabor','勞退月領':'mc-pPension','請領年齡':'mc-pClaim'};
+    for(const r of d.values||[]){if(id[r[0]])$(id[r[0]]).value=n(r[1]);else if(r[0]==='大額支出')list.push(n(r[1])+','+n(r[2]));}
+    $('mc-pLumps').value=list.join('\n');planLoaded=true;
+  }catch(e){console.warn('[人生規劃] 尚無分頁或讀取失敗',e.message);}
+}
 function params(){
-  return{age:num('mc-curAge'),init:num('mc-initAsset')*1e4,dca:num('mc-dca')*1e4,grow:num('mc-dcaGrow')/100,ret:num('mc-retAge'),spend:num('mc-spend')*1e4,
+  return{pension:(num('mc-pLabor')+num('mc-pPension'))*12,claim:num('mc-pClaim')||65,lumps:lumps(),tax:$('mc-tax').checked,age:num('mc-curAge'),init:num('mc-initAsset')*1e4,dca:num('mc-dca')*1e4,grow:num('mc-dcaGrow')/100,ret:num('mc-retAge'),spend:num('mc-spend')*1e4,
     infl:num('mc-inflation')/100,cut:num('mc-haircut')/100,sat:num('mc-sat')/100,noise:num('mc-satNoise')/100,buf:num('mc-buffer'),
     glideSmh:$('mc-glideSmh').checked,glideSat:$('mc-glideSat').checked};
 }
@@ -4663,13 +4735,14 @@ function init(){
   $('mc-asm').addEventListener('change',renderProj);$('mc-cr').addEventListener('input',renderProj);
   $('mc-apply').addEventListener('click',applyToSheets);
   $('mc-run').addEventListener('click',runSim);
+  $('mc-pSave').addEventListener('click',savePlan);
 }
 window.mcApplyPersonal=function(){
   [['mc-curAge','年齡'],['mc-dca','每月投入(萬)'],['mc-retAge','退休年齡'],['mc-spend','退休月支出(萬)'],['mc-inflation','通膨']].forEach(([id,k])=>{if(personal[k]!=null){$(id).value=personal[k];showVal(id);}});
   if(inited)refreshAll();
 };
 window.mcOnShow=function(){
-  const first=!inited;init();
+  const first=!inited;init();loadPlan();
   if(first){
     window.mcApplyPersonal();
     const s=weightsFromSheets();if(KEYS.some(k=>s.w[k]>0))W=s.w;
