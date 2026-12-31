@@ -978,7 +978,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
   <label>再平衡 <select id="mc-reb"><option value="annual">每年 12 月</option><option value="monthly">每月</option><option value="none">不再平衡</option></select></label>
   <span>期初＝當前資產、每月＝每月投入（見下方模擬設定）</span></div>
 <div class="mc-metrics" id="mc-btKpis"></div>
-<div class="mc-legend"><span><i style="background:#38bdf8;height:3px"></i>你的配置</span><span><i style="background:#e2eaf4"></i>現行 A</span><span><i style="background:#a78bfa"></i>保守</span><span><i style="background:#34d399"></i>平衡</span></div>
+<div class="mc-legend"><span><i style="background:#38bdf8;height:3px"></i>你的配置</span><span><i style="background:#e2eaf4"></i>現行 A</span><span><i style="background:#a78bfa"></i>保守</span><span><i style="background:#34d399"></i>平衡</span><span><i style="background:#fb923c"></i>積極</span></div>
 <div class="mc-chart-wrap" style="height:300px;"><canvas id="mc-btChart" role="img" aria-label="歷史回測金額曲線"></canvas></div>
 <div class="mc-chart-title">方案對照（期初 1 元）</div>
 <div class="mc-scroll"><table class="mc-tbl" id="mc-btTable"></table></div>
@@ -1161,7 +1161,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.33.0';
+const VERSION='v4.33.1';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1175,6 +1175,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.33.1',date:'2026-12-31',notes:'✦ 回測圖與往後推算表補上「積極」方案'},
   {v:'4.33.0',date:'2026-12-31',notes:'✦ 單一公司曝險穿透 QQQ／VTI／SMH／006208 主要成分股；半導體權重依 2026/12 資料更新<br>✦ 修正：大額買賣時資產快照不再被當成離群值<br>✦ 現金進度條顯示預備金達成度'},
   {v:'4.32.0',date:'2026-12-31',notes:'✦ 巴菲特指標最新點改用與歷史相同的非金融企業市值口徑<br>✦ 安全邊際、估值位階、位置條統一用持股現價'},
   {v:'4.31.0',date:'2026-12-31',notes:'✦ 修正：論文庫未讀到前不可編輯；未設狀態不再預設成立<br>✦ 修正：缺 52 週資料時不再顯示推估區間<br>✦ 持股名稱與代號跳脫'},
@@ -4590,7 +4591,7 @@ const NAMES={VTI:'VTI',QQQ:'QQQ',TW:'006208',SMH:'SMH'};
 const DESC={VTI:'全美股市',QQQ:'那斯達克 100',TW:'台灣 50',SMH:'半導體'};
 const PRESETS=[{n:'現行 A',w:{VTI:45,QQQ:30,TW:25,SMH:0}},{n:'保守',w:{VTI:45,QQQ:25,TW:25,SMH:5}},{n:'平衡',w:{VTI:40,QQQ:25,TW:25,SMH:10}},{n:'積極',w:{VTI:35,QQQ:25,TW:25,SMH:15}}];
 const PERIODS=[{n:'5 年',s:'2021-11',y:5},{n:'10 年',s:'2016-11',y:10},{n:'15 年',s:'2011-11',y:15},{n:'20 年',s:'2006-11',y:20}];
-const LINE={me:'#38bdf8',A:'#e2eaf4',B:'#a78bfa',C:'#34d399'};
+const LINE={me:'#38bdf8',A:'#e2eaf4',B:'#a78bfa',C:'#34d399',D:'#fb923c'};
 let W={VTI:45,QQQ:30,TW:25,SMH:0},per=1,inited=false,charts={},applyArmed=false;
 const $=id=>document.getElementById(id);
 const pct=(x,d=1)=>(x*100).toFixed(d)+'%';
@@ -4644,7 +4645,7 @@ function refreshAll(){wsum();renderBacktest();renderProj();}
 function renderBacktest(){
   document.querySelectorAll('#mc-periods button').forEach(b=>b.classList.toggle('on',+b.dataset.i===per));
   const reb=$('mc-reb').value,init=Math.max(1,num('mc-initAsset'))*1e4,dca=num('mc-dca')*1e4,start=PERIODS[per].s;
-  const runs=[{n:'你的配置',c:LINE.me,r:bt(W,start,reb,init,dca)},{n:'現行 A',c:LINE.A,r:bt(PRESETS[0].w,start,reb,init,dca)},{n:'保守',c:LINE.B,r:bt(PRESETS[1].w,start,reb,init,dca)},{n:'平衡',c:LINE.C,r:bt(PRESETS[2].w,start,reb,init,dca)}];
+  const runs=[{n:'你的配置',c:LINE.me,r:bt(W,start,reb,init,dca)},{n:'現行 A',c:LINE.A,r:bt(PRESETS[0].w,start,reb,init,dca)},{n:'保守',c:LINE.B,r:bt(PRESETS[1].w,start,reb,init,dca)},{n:'平衡',c:LINE.C,r:bt(PRESETS[2].w,start,reb,init,dca)},{n:'積極',c:LINE.D,r:bt(PRESETS[3].w,start,reb,init,dca)}];
   const me=runs[0].r,A=runs[1].r;
   const dd=(x,y)=>{const v=(x-y)*100;return(v>=0?'+':'')+v.toFixed(1)+' pp vs 現行 A';};
   const de=me.end-A.end;
@@ -4672,7 +4673,7 @@ function renderProj(){
   const reb=$('mc-reb').value,age=num('mc-curAge')||36,asm=$('mc-asm').value,cr=num('mc-cr')/100;
   const init=Math.max(0,num('mc-initAsset'))*1e4,dca=num('mc-dca')*1e4;
   const cut=num('mc-haircut')/100,infl=num('mc-inflation')/100;
-  const rows=[...PRESETS.slice(0,3).map(p=>({n:p.n,w:p.w})),{n:'你的配置',w:W,me:1}];
+  const rows=[...PRESETS.map(p=>({n:p.n,w:p.w})),{n:'你的配置',w:W,me:1}];
   const fv=(g,m)=>{const r=Math.pow(1+g,1/12)-1;return r?init*Math.pow(1+r,m)+dca*(Math.pow(1+r,m)-1)/r:init+dca*m;};
   $('mc-projTable').innerHTML='<thead><tr><th>方案</th>'+PERIODS.map(p=>`<th>${age+p.y} 歲（${p.y} 年）</th>`).join('')+'</tr></thead><tbody>'+
     rows.map(r=>{const h=PERIODS.map(p=>bt(r.w,p.s,reb,1,0).cagr);return'<tr'+(r.me?' class="me"':'')+'><td>'+r.n+'</td>'+PERIODS.map((p,j)=>{const g=asm==='custom'?cr:(asm==='h20'?h[3]:h[j])-cut;return`<td>${wan(fv(g,p.y*12)/Math.pow(1+infl,p.y))}<br><small>年化 ${pct(g)}</small></td>`;}).join('')+'</tr>';}).join('')+
