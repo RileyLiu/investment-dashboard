@@ -866,7 +866,7 @@ main{position:relative;z-index:1;padding:18px 24px;max-width:1400px;margin:0 aut
     <div class="risk-panel-title">估值週期</div>
     <div class="valcycle-wrap">
       <div class="valcycle-header">
-        <div class="valcycle-title">巴菲特指標 · NCBEILQ027S(季報) + SP500即時估算 / GDP · 近20年</div>
+        <div class="valcycle-title">巴菲特指標 · 非金融企業市值（最新點依 S&P 500 漲跌推估）/ GDP · 近20年</div>
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="vc-range-btns">
             <button class="vc-range-btn active" onclick="setVcRange(20,this)">20Y</button>
@@ -1161,7 +1161,7 @@ const FRED_SERIES={
 // ⚠️ async 函數必須定義在呼叫者之前（參見 v4.4.3 修正記錄）
 
 let WATCHLIST=[];
-const VERSION='v4.31.0';
+const VERSION='v4.32.0';
 const AI_MODEL='claude-sonnet-5-5'; // v4.22.1：所有 AI 呼叫統一用這個常數，之後換模型只改這行（Worker 白名單要同步放行）
 let _appToken=''; // Worker 共用密碼（Sheets 設定!H1），只存記憶體
 function proxyHeaders(){const h={'Content-Type':'application/json'};if(_appToken)h['X-App-Token']=_appToken;return h;}
@@ -1175,6 +1175,7 @@ let earningsData={}; // { ticker: { date, daysLeft } }
 
 // === CHANGELOG DATA ===
 const CHANGELOG_DATA=[
+  {v:'4.32.0',date:'2026-12-31',notes:'✦ 巴菲特指標最新點改用與歷史相同的非金融企業市值口徑<br>✦ 安全邊際、估值位階、位置條統一用持股現價'},
   {v:'4.31.0',date:'2026-12-31',notes:'✦ 修正：論文庫未讀到前不可編輯；未設狀態不再預設成立<br>✦ 修正：缺 52 週資料時不再顯示推估區間<br>✦ 持股名稱與代號跳脫'},
   {v:'4.30.0',date:'2026-12-31',notes:'✦ 手機直屏：底部分頁列、持股清單前移、點一下展開細節、蒙地卡羅段落收合、可加到主畫面'},
   {v:'4.29.0',date:'2026-12-31',notes:'✦ 首頁新增「下一步」卡片<br>✦ 蒙地卡羅加入勞保勞退、大額支出、美股股息預扣稅<br>✦ FIRE 進度含可投資現金<br>✦ 放大最小字級、提高次要文字對比'},
@@ -1859,6 +1860,19 @@ async function fetchSheetTabNames(){
     const d=await r.json();return(d.sheets||[]).map(s=>s.properties.title);
   }catch(e){return[];}
 }
+// v4.32.0：安全邊際、估值位階、位置條統一用同一個價格（持股分頁現價優先，沒有才用個股分頁）
+function valuate(cp,fp){
+  if(!(cp>0&&fp>0))return{mos:null,valTier:'mid'};
+  return{mos:(fp-cp)/fp*100,valTier:cp<=fp*0.7?'deep':cp<=fp*0.8?'low':cp<=fp*1.1?'mid':cp<=fp*1.25?'warn':'high'};
+}
+function repriceDCF(){
+  for(const[t,d]of Object.entries(dcfCache)){
+    if(d.isETF)continue;
+    const h=holdingsData.find(x=>x.ticker===t&&x.hasPrice);
+    const cp=h?h.price:d.sheetPrice;
+    Object.assign(d,{currentPrice:cp},valuate(cp,d.fairPrice));
+  }
+}
 async function fetchDCFSheet(sheetName){
   if(!googleToken)return null;
   const range=encodeURIComponent(`${sheetName}!F2:K5`);
@@ -1870,10 +1884,7 @@ async function fetchDCFSheet(sheetName){
     const cp=pN(rows[0]?.[1]),fp=pN(rows[1]?.[1]),dec=(rows[2]?.[1]||'').trim();
     const con=pN(rows[0]?.[5]),fair=pN(rows[1]?.[5]),opt=pN(rows[2]?.[5]);
     if(!con&&!fair&&!opt)return null;
-    const mos=(cp>0&&fp>0)?((fp-cp)/fp*100):null; // v4.18.0：分母改為合理價（標準折扣定義）
-    let vt='mid';
-    if(cp>0&&fp>0){if(cp<=fp*0.7)vt='deep';else if(cp<=fp*0.8)vt='low';else if(cp<=fp*1.1)vt='mid';else if(cp<=fp*1.25)vt='warn';else vt='high';}
-    return{conservative:con,fair,optimistic:opt,currentPrice:cp,fairPrice:fp,decision:dec,mos,valTier:vt};
+    return{conservative:con,fair,optimistic:opt,currentPrice:cp,sheetPrice:cp,fairPrice:fp,decision:dec,...valuate(cp,fp)};
   }catch(e){return null;}
 }
 // v4.10.0：讀取「波段回檔」分頁（GAS 每日寫入的波段高低點），計算回調收復比
@@ -1967,6 +1978,7 @@ async function fetchAllDCF(){
       if(sn&&sheetTabNames.includes(sn)){const d=await fetchDCFSheet(sn);if(d)dcfCache[h.ticker]=d;}
     }
   }
+  repriceDCF();
   renderWatchlist();renderHealthPage(lastMeta);try{renderCorePanel();}catch(e){console.warn('[核心/衛星]',e);}
 }
 
@@ -2038,7 +2050,7 @@ function parseHoldings(rows){
     const peL=parseFloat((row[COLS.peL]||'').replace(/,/g,''))||null;
     const peH=parseFloat((row[COLS.peH]||'').replace(/,/g,''))||null;
     const idxTag=(row[COLS.idx]||'').trim().toUpperCase(); // v4.24.0 SPX/NDX/SOX/SOX-相關/TW，空白則前端推斷
-    out.push({ticker,fullCode,name,shares,cost,price:price||cost,type,currency,ma200pct,ma50pct,trend,kd,w52low,w52high,pe,peL,peH,idxTag});
+    out.push({ticker,fullCode,name,shares,cost,price:price||cost,hasPrice:!!price,type,currency,ma200pct,ma50pct,trend,kd,w52low,w52high,pe,peL,peH,idxTag});
   }
   return out;
 }
@@ -3177,7 +3189,7 @@ async function awCreateForecastTab(ticker,model,quotePrice,reviewRow,opts){
       cmp={wacc:(nv.valueRanges[0].values||[[null]])[0][0],price:(g1[0]||[])[0],fair:(g1[1]||[])[0],dec:(g1[2]||[])[0]};
     }catch(_){_logErr('migCmp',_);}
   }
-  try{const d=await fetchDCFSheet(ticker);if(d){dcfCache[ticker]=d;renderWatchlist();}}catch(_){_logErr('L2191',_);}
+  try{const d=await fetchDCFSheet(ticker);if(d){dcfCache[ticker]=d;repriceDCF();renderWatchlist();}}catch(_){_logErr('L2191',_);}
   return{existed:false,flags:uniq,cmp,newWaccEst,betaAI:beta,betaUsed:betaUse};
 }
 
@@ -3922,22 +3934,28 @@ async function fetchFredSeries(seriesId,fredKey,limit,startDate){
 }
 
 async function initValCycle(){
-  // v4.5.2：SP500即時倍率校準（2026-05 companiesmarketcap驗證：$75.097T / SP500≈7337 = 10.235B/pt）
-  const BUFFETT_MULTIPLIER=10.235;
   const fredKey=await getFredKey();
   if(!fredKey){showToast('FRED API Key 未設定或讀取失敗（設定!B7），估值週期無法載入');const _l=document.getElementById('vc-loading');if(_l)_l.style.display='none';return;}
   document.getElementById('vc-loading').style.display='block';
   try{
-    const[will,gdp,cliUS,cliWorld,spyR]=await Promise.all([
+    const[will,gdp,cliUS,cliWorld,spx]=await Promise.all([
       fetchFredSeries(FRED_SERIES.buffett.id,fredKey,FRED_SERIES.buffett.limit,FRED_SERIES.buffett.start),
       fetchFredSeries(FRED_SERIES.gdp.id,fredKey,FRED_SERIES.gdp.limit,FRED_SERIES.gdp.start),
       fetchFredSeries(FRED_SERIES.usCLI.id,fredKey,FRED_SERIES.usCLI.limit,FRED_SERIES.usCLI.start),
       fetchFredSeries(FRED_SERIES.globalCLI.id,fredKey,FRED_SERIES.globalCLI.limit,FRED_SERIES.globalCLI.start),
-      fetch('https://anthropic-proxy.issac0901.workers.dev/quote/SPY').then(r=>r.json()).catch(()=>null)
+      fetch(`${PROXY}/quote/${encodeURIComponent('^GSPC')}`).then(r=>r.json()).catch(()=>null)
     ]);
-    // SP500即時估算：SPY price × 10 ≈ SP500指數，再 × MULTIPLIER = 全市場市值(B)
-    const sp500Live=spyR&&spyR.price?spyR.price*10:null;
-    renderBuffettChart(will,gdp,sp500Live,BUFFETT_MULTIPLIER);
+    // v4.32.0：最新點＝最後一季的非金融企業市值 × (S&P 500 現在 / 該季末)，和歷史同口徑
+    let live=null;
+    const lastQ=will[will.length-1];
+    if(lastQ&&spx&&spx.price){
+      const end=quarterEnd(lastQ.date);
+      const from=new Date(Date.parse(end)-14*86400000).toISOString().slice(0,10);
+      const obs=await fetchFredSeries('SP500',fredKey,20,from).catch(()=>[]);
+      const base=obs.filter(o=>o.date<=end).pop();
+      if(base&&base.value>0)live=lastQ.value/1000*spx.price/base.value;
+    }
+    renderBuffettChart(will,gdp,live);
     renderCLIChart(cliUS,cliWorld);
   }catch(e){
     console.error('[ValCycle]',e);
@@ -3981,7 +3999,9 @@ function setVcRange(years,btn){
   if(vcCliUSAll)redrawCLIChart();
 }
 
-function renderBuffettChart(will,gdp,sp500Live,multiplier){
+// FRED 季資料日期是該季第一天 → 回傳該季最後一天
+function quarterEnd(d){const[y,m]=d.split('-').map(Number);return new Date(Date.UTC(y,m+2,0)).toISOString().slice(0,10);}
+function renderBuffettChart(will,gdp,liveValue){
   const willMap=new Map(will.map(d=>[d.date.substring(0,7),d.value/1000]));
   const gdpMap=new Map(gdp.map(d=>[d.date.substring(0,7),d.value]));
   const points=[];
@@ -3994,9 +4014,9 @@ function renderBuffettChart(will,gdp,sp500Live,multiplier){
   points.sort((a,b)=>a.date.localeCompare(b.date));
   if(!points.length){document.getElementById('vc-buffett-val').textContent='資料對齊失敗';return;}
   // v4.5.2：用SP500即時點位 + 最新GDP append今日估算點
-  if(sp500Live&&multiplier&&gdp.length){
+  if(liveValue&&gdp.length){
     const latestGdp=gdp[gdp.length-1].value; // 最新一季GDP（Billions）
-    const liveRatio=parseFloat(((sp500Live*multiplier)/latestGdp*100).toFixed(1));
+    const liveRatio=parseFloat((liveValue/latestGdp*100).toFixed(1));
     const today=new Date().toISOString().substring(0,7);
     // 避免與季報最後一點日期重複
     const lastPoint=points[points.length-1];
